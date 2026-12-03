@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Daily Tea</title>
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#d63384">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Daily Tea">
+<style>
+:root{--bg:#fff7fb;--card:#fff;--text:#2a1f2d;--muted:#7a6a80;--accent:#d63384;--bull:#1a9d5c;--bear:#d6334a;--mix:#c98a00;--unc:#6b7a99;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#17101a;--card:#241a28;--text:#f4eaf6;--muted:#a898ad;--accent:#ff6fb5}}
+:root[data-theme="dark"]{--bg:#17101a;--card:#241a28;--text:#f4eaf6;--muted:#a898ad;--accent:#ff6fb5}
+html{height:100%}
+*{box-sizing:border-box}
+body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic","Segoe UI",sans-serif;display:flex;flex-direction:column}
+header{padding:16px 20px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+#langs{display:flex;background:var(--card);border-radius:99px;padding:3px}
+#langs button{border:0;background:none;color:var(--muted);font:inherit;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:99px;cursor:pointer}
+#mkts{display:flex;gap:8px;padding:0 20px 4px}
+#mkts button{border:0;background:var(--card);color:var(--muted);font:inherit;font-size:.85rem;font-weight:700;padding:7px 14px;border-radius:99px;cursor:pointer}
+#mkts button.on{background:var(--text);color:var(--bg)}
+#langs button.on{background:var(--accent);color:#fff}
+h1{margin:0;font-size:1.5rem}
+h1 span{color:var(--accent)}
+#date{color:var(--muted);font-size:.85rem}
+#feed{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:14px;padding:8px 20px 12px}
+.card{flex:0 0 100%;max-width:100%;scroll-snap-align:center;background:var(--card);border-radius:20px;padding:20px;overflow-y:auto;box-shadow:0 4px 18px rgba(0,0,0,.08)}
+.vibe{display:inline-block;font-size:.75rem;font-weight:700;color:#fff;padding:4px 10px;border-radius:99px;text-transform:uppercase}
+.bullish{background:var(--bull)}.bearish{background:var(--bear)}.mixed{background:var(--mix)}.unclear{background:var(--unc)}
+.card h2{margin:12px 0 10px;font-size:1.25rem;line-height:1.25}
+.label{margin:14px 0 4px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);font-weight:700}
+.card p,.card li{margin:0;line-height:1.5;font-size:.95rem}
+.card ul{margin:0;padding-left:18px}
+.tick{display:inline-block;margin:6px 6px 0 0;font-size:.78rem;padding:2px 8px;border-radius:8px;background:var(--bg);color:var(--muted)}
+.btn{margin-top:14px;border:0;background:var(--accent);color:#fff;font:inherit;font-size:.85rem;font-weight:600;padding:8px 14px;border-radius:99px;cursor:pointer}
+.simple{margin-top:10px;padding:12px;border-radius:12px;background:var(--bg)}
+.card a{color:var(--muted);font-size:.8rem}
+#dots{display:flex;justify-content:center;gap:6px;padding:0 0 6px}
+#dots i{width:7px;height:7px;border-radius:50%;background:var(--muted);opacity:.35}
+#dots i.on{background:var(--accent);opacity:1}
+footer{padding:4px 20px 10px;text-align:center;font-size:.7rem;color:var(--muted)}
+</style>
+</head>
+<body>
+<header><div><h1>Daily <span>Tea</span> ☕</h1><div id="date"></div></div><div id="langs"><button data-l="en">EN</button><button data-l="ko">한국어</button></div></header>
+<div id="mkts"><button data-m="gl"></button><button data-m="kr"></button></div>
+<main id="feed"></main>
+<div id="dots"></div>
+<footer id="foot"></footer>
+<script>
+const I18N = {
+  en:{disc:'Not financial advice. Scenarios are "what ifs," not guarantees. Always do your own research.',
+      what:"What happened",who:"Who it affects",like:"Think of it like...",ifs:"What ifs",simple:"Even simpler 🧸",
+      btn:"Explain it even simpler 🧸",hide:"Hide",src:"Read the source",econ:"Economy check 📊",gl:"🌎 Global",kr:"🇰🇷 Korea",nodata:"No stories for this section yet. Check back after the next daily update!",
+      vibes:{bullish:"bullish",bearish:"bearish",mixed:"mixed",unclear:"unclear"}},
+  ko:{disc:"투자 조언이 아니에요. 시나리오는 '만약에'일 뿐 보장이 아니에요. 투자는 꼭 직접 확인하고 결정하세요.",
+      what:"무슨 일이야?",who:"누구한테 영향?",like:"쉽게 말하면...",ifs:"만약에?",simple:"더 쉽게 🧸",
+      btn:"더 쉽게 설명해줘 🧸",hide:"접기",src:"원문 보기",econ:"경제 체크 📊",gl:"🌎 글로벌",kr:"🇰🇷 한국",nodata:"아직 이 섹션 소식이 없어요. 다음 업데이트 때 다시 확인해 주세요!",
+      vibes:{bullish:"상승 기대",bearish:"하락 우려",mixed:"반반",unclear:"애매"}}
+};
+
+// Fallback so the page still shows something if latest.json can't load.
+const SAMPLE = {day:"Preview / 미리보기",
+en:{stories:[{title:"Chip giant has a big day",what_happened:"A major chipmaker reported earnings that beat what Wall Street expected, and its stock jumped.",who_it_affects:"Chip companies and anyone selling stuff that needs chips, like phones and AI tools.",analogy:"It's like the popular girl at school getting a glow-up. Everyone sitting near her gets more attention too.",simpler:"A big company did better than people guessed, so more people want to own a piece of it.",vibe_check:"bullish",scenarios:["If demand stays strong, then maybe other chip stocks keep rising.","If the economy cools, then maybe the hype fades fast."],tickers:["NVDA"],source_url:""}],
+economy:[{name:"Inflation (yearly price change)",latest:"2.90%",explain:"Prices rise about 2.9% a year, so a $100 grocery run costs $102.90 next year. Like your boba getting a tiny price bump.",vibe_check:"mixed"}]},
+ko:{stories:[{title:"반도체 대장주, 오늘 찐 떡상",what_happened:"대형 반도체 회사가 월가 예상보다 좋은 실적을 발표했고, 주가가 크게 올랐어요.",who_it_affects:"반도체 회사들, 그리고 스마트폰·AI처럼 반도체가 필요한 모든 기업이요.",analogy:"반에서 제일 인기 많은 친구가 갑자기 갓생 시작한 느낌이에요. 옆에 있던 친구들도 같이 주목받죠.",simpler:"큰 회사가 예상보다 잘해서, 그 회사 주식을 갖고 싶은 사람이 늘었어요.",vibe_check:"bullish",scenarios:["수요가 계속 강하면 다른 반도체 주식도 오를 수 있어요.","경기가 식으면 기대감이 빨리 꺼질 수도 있어요."],tickers:["NVDA"],source_url:""}],
+economy:[{name:"물가 상승률 (연간)",latest:"2.90%",explain:"물가가 1년에 약 2.9% 올라요. 편의점 삼각김밥이 조금씩 비싸지는 느낌이에요.",vibe_check:"mixed"}]}};
+
+SAMPLE.en.kr_stories=[{title:"Won slides, KOSPI shrugs",what_happened:"The Korean won weakened against the dollar, but the KOSPI index barely moved as chip stocks held steady.",who_it_affects:"Exporters like Samsung and SK Hynix, and anyone buying things priced in dollars.",analogy:"It's like your allowance shrinking while the cafe keeps its prices. Exporters actually win here because they get paid in dollars.",simpler:"Korean money got a little weaker, which is good for companies that sell stuff abroad.",vibe_check:"mixed",scenarios:["If the won keeps weakening, then maybe exporters post bigger profits.","If it slides too far, then maybe imports like oil get pricey."],tickers:["005930"],source_url:""}];
+SAMPLE.en.kr_economy=[{name:"USD/KRW exchange rate (won per $1)",latest:"1380.00 KRW",explain:"It takes about 1,380 won to buy one dollar. Higher means the won is weaker, like needing more coins for the same snack.",vibe_check:"mixed"}];
+SAMPLE.ko.kr_stories=[{title:"원화 약세인데 코스피는 담담",what_happened:"원화가 달러 대비 약해졌지만 반도체주가 버텨주면서 코스피는 거의 안 움직였어요.",who_it_affects:"삼성전자, SK하이닉스 같은 수출 기업과 달러로 물건을 사는 모든 사람이요.",analogy:"용돈은 줄었는데 카페 가격은 그대로인 느낌이에요. 근데 달러로 돈 버는 수출 기업은 오히려 이득이에요.",simpler:"우리 돈 가치가 살짝 떨어졌는데, 해외에 파는 회사한테는 오히려 좋은 일이에요.",vibe_check:"mixed",scenarios:["원화 약세가 이어지면 수출 기업 이익이 더 커질 수 있어요.","너무 많이 떨어지면 수입 물가가 오를 수 있어요."],tickers:["005930"],source_url:""}];
+SAMPLE.ko.kr_economy=[{name:"원/달러 환율",latest:"1380.00 KRW",explain:"1달러 사려면 약 1,380원이 필요해요. 숫자가 클수록 원화가 약하다는 뜻이에요.",vibe_check:"mixed"}];
+
+let DATA = null, LANG = "en", MKT = "gl";
+const $ = id => document.getElementById(id);
+function el(tag, cls, text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+
+function pickLang(){
+  try{const s=localStorage.getItem("lang"); if(s&&I18N[s]) return s;}catch(e){}
+  return (navigator.language||"en").toLowerCase().startsWith("ko") ? "ko" : "en";
+}
+
+function render(){
+  const t = I18N[LANG];
+  document.documentElement.lang = LANG;
+  $("date").textContent = DATA.day || "";
+  $("foot").textContent = t.disc;
+  document.querySelectorAll("#langs button").forEach(b=>b.classList.toggle("on",b.dataset.l===LANG));
+  // Supports old single-language latest.json too
+  const c0 = DATA[LANG] || DATA.en || {stories:DATA.stories||[], economy:DATA.economy||[]};
+  document.querySelectorAll("#mkts button").forEach(b=>{b.textContent=t[b.dataset.m]; b.classList.toggle("on",b.dataset.m===MKT);});
+  const pk = MKT==="kr" ? "kr_" : "";
+  const stories = c0[pk+"stories"]||[], econ = c0[pk+"economy"]||[];
+  const feed = $("feed"), dots = $("dots");
+  feed.replaceChildren(); dots.replaceChildren(); feed.scrollLeft = 0;
+  const vibeOf = v => ["bullish","bearish","mixed","unclear"].includes(v) ? v : "unclear";
+
+  if(!stories.length && !econ.length){const c=el("article","card"); c.append(el("p",null,t.nodata)); feed.append(c);}
+  stories.forEach(s=>{
+    const c = el("article","card"), v = vibeOf(s.vibe_check);
+    c.append(el("span","vibe "+v, t.vibes[v]));
+    c.append(el("h2",null,s.title));
+    [[t.what,s.what_happened],[t.who,s.who_it_affects],[t.like,s.analogy]].forEach(([l,x])=>{
+      if(!x) return; c.append(el("div","label",l)); c.append(el("p",null,x));
+    });
+    if(s.simpler){
+      const box = el("div","simple"); box.hidden = true;
+      box.append(el("div","label",t.simple)); box.append(el("p",null,s.simpler));
+      const b = el("button","btn",t.btn);
+      b.onclick = ()=>{box.hidden=!box.hidden; b.textContent = box.hidden ? t.btn : t.hide;};
+      c.append(b); c.append(box);
+    }
+    if((s.scenarios||[]).length){
+      c.append(el("div","label",t.ifs));
+      const ul = el("ul"); s.scenarios.forEach(x=>ul.append(el("li",null,x))); c.append(ul);
+    }
+    (s.tickers||[]).forEach(x=>c.append(el("span","tick","$"+x)));
+    if(/^https?:\/\//.test(s.source_url||"")){
+      const p = el("p"); p.style.marginTop="14px";
+      const a = el("a",null,t.src); a.href=s.source_url; a.target="_blank"; a.rel="noopener noreferrer";
+      p.append(a); c.append(p);
+    }
+    feed.append(c); dots.append(document.createElement("i"));
+  });
+
+  econ.forEach(e=>{
+    const c = el("article","card"), v = vibeOf(e.vibe_check);
+    c.append(el("div","label",t.econ));
+    c.append(el("h2",null,e.name));
+    const big = el("p",null,e.latest); big.style.cssText="font-size:2rem;font-weight:800;margin-bottom:8px";
+    c.append(big);
+    c.append(el("span","vibe "+v, t.vibes[v]));
+    const ex = el("p",null,e.explain); ex.style.marginTop="12px"; c.append(ex);
+    feed.append(c); dots.append(document.createElement("i"));
+  });
+  setDot();
+}
+
+function setDot(){
+  const feed = $("feed");
+  const i = Math.round(feed.scrollLeft / (feed.clientWidth || 1));
+  [...$("dots").children].forEach((d,n)=>d.classList.toggle("on",n===i));
+}
+$("feed").addEventListener("scroll",setDot,{passive:true});
+document.querySelectorAll("#langs button").forEach(b=>b.onclick=()=>{
+  LANG = b.dataset.l;
+  try{localStorage.setItem("lang",LANG)}catch(e){}
+  render();
+});
+
+document.querySelectorAll("#mkts button").forEach(b=>b.onclick=()=>{MKT=b.dataset.m; render();});
+try{ if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(()=>{}); }catch(e){}
+
+LANG = pickLang();
+fetch("latest.json?_="+Date.now())
+  .then(r=>{if(!r.ok) throw 0; return r.json()})
+  .catch(()=>SAMPLE)
+  .then(d=>{DATA=d; render();});
+</script>
+</body>
+</html>
