@@ -3,183 +3,766 @@
   "en": {
     "stories": [
       {
-        "title": "Fed Says Rate Hikes Are Coming (Yes, Hikes)",
-        "what_happened": "Reuters reports the Fed plans to raise interest rates this month and again early next year. We only have the headline, not the full article, so the details (like how big the hikes are) aren't confirmed here. Interest rate = the price of borrowing money.",
-        "who_it_affects": "Pretty much everyone. Higher rates make loans, credit cards, and mortgages pricier. They can also pressure stocks, especially tech and other companies whose value is based on profits far in the future. The S&P 500 tracker SPY was basically flat today, so the market hasn't freaked out (yet).",
-        "analogy": "Imagine the Fed is the school's snack-lending kid who just raised the interest on borrowed snacks. Borrowing gets less tempting, so everyone spends more carefully.",
-        "simpler": "The group in charge of money in the country is going to make borrowing money cost more. That usually makes people and companies think twice before spending.",
+        "title": "Jobs Report Day: The Fed Is Watching Bestie",
+        "category": "economy",
+        "what_happened": "The big November jobs report drops today at 1330 GMT. Analysts expect roughly 86k to 90k new jobs (up from 165k last time), unemployment steady at 4.1%, and wages up 0.3% from last month. This week's job clues were a mixed bag: job openings (JOLTS) hit 7.739 million, the highest since May 2024, but services hiring cooled and announced layoffs jumped 71% from October.",
+        "who_it_affects": "Pretty much everyone with a stock or a retirement account. Rate-sensitive tech stocks (companies whose value gets hit when borrowing costs rise) and gold feel it most. The dollar and Treasury yields can swing too. Today's price data shows META down about 2.9% and MSFT down about 2%, so tech is already a little jumpy.",
+        "analogy": "It's like waiting for a group project grade before the final exam. A great grade is good, but if it's too perfect the teacher might make the final harder. A terrible grade means you're worried about passing at all.",
+        "simpler": "Today we find out how many new jobs people got last month. Grown-ups who control money prices are watching closely because it helps them decide what to do next.",
+        "vibe_check": "mixed",
+        "scenarios": [
+          "If jobs and wage growth come in hot, then maybe traders expect more interest rate hikes soon, which could push the dollar and Treasury yields higher and pressure gold and tech stocks.",
+          "If jobs come in a bit soft with calmer wage growth, then maybe Wall Street and gold get some relief because rate-hike fears cool off.",
+          "If the report is really ugly, then maybe the worry flips from rate hikes to the economy actually struggling, which wouldn't be a win for stocks either."
+        ],
+        "tickers": [
+          "SPY",
+          "MSFT",
+          "META"
+        ],
+        "source_url": "https://investinglive.com/news/there-s-only-one-game-in-town-for-markets-today/",
+        "buzz": 1
+      },
+      {
+        "title": "The Fed Is Expected to Hike, and Inflation Isn't Chilling",
+        "category": "economy",
+        "what_happened": "Reuters reports the Fed is set to raise interest rates this month and again early next year. Traders have already fully priced in a 25 basis point (0.25%) hike next week. The Fed's favorite inflation gauge, the PCE price index (basically a measure of how fast everyday prices rise), was reported at 3.8% for October.",
+        "who_it_affects": "Anyone with a loan, credit card, or savings account, plus investors in growth and tech stocks. Higher rates make borrowing pricier and can make future company profits look less valuable today. The 10-year Treasury yield (what the government pays to borrow for 10 years) is sitting above 5%, which also adds pressure.",
+        "analogy": "Inflation is like a pot boiling over, and rate hikes are the Fed turning down the heat. The catch is that if they turn it down too hard, the whole meal gets cold.",
+        "simpler": "Prices are going up pretty fast, so the people in charge of money want to make borrowing more expensive to slow things down. That can make stuff like loans cost more.",
         "vibe_check": "bearish",
         "scenarios": [
-          "If the hikes happen as reported, then maybe borrowing costs rise for people and businesses, and stocks that depend on future growth feel the squeeze.",
-          "If the Fed sounds softer than expected when it actually announces, then maybe markets relax and shrug it off."
+          "If inflation stays near 3.8%, then maybe the Fed keeps hiking into 2027, which could keep pressure on tech stocks and keep borrowing costs high.",
+          "If inflation cools in coming reports, then maybe the Fed can slow down or pause, which could give stocks some breathing room.",
+          "Since this hike is already expected, the Fed's tone and hints about early next year might matter more than the hike itself."
         ],
         "tickers": [
           "SPY"
         ],
-        "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNnhKS25mWWg1TEpHZXVWN2hkRDdaQk55R0hyM1Baa1hpVW1QZ2Rnak1TNVVOWk8zUGZYdzhGU1BoVWRKbFJ5SUg5WnpzUExSWlBDSVUxRlFoXzFMU2JzLVlTLTNSQ3VMbXhCb2hLU0VnVU1jX1JodU9QbkVFMmhnOGFQMjFidzZ1ZklDX2lhN1MyVVpSQU1lLURSMW5RRzM0QTlvNA?oc=5"
+        "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNnhKS25mWWg1TEpHZXVWN2hkRDdaQk55R0hyM1Baa1hpVW1QZ2Rnak1TNVVOWk8zUGZYdzhGU1BoVWRKbFJ5SUg5WnpzUExSWlBDSVUxRlFoXzFMU2JzLVlTLTNSQ3VMbXhCb2hLU0VnVU1jX1JodU9QbkVFMmhnOGFQMjFidzZ1ZklDX2lhN1MyVVpSQU1lLURSMW5RRzM0QTlvNA?oc=5",
+        "buzz": 1
       },
       {
-        "title": "Big Tech Is Having a Rough Day",
-        "what_happened": "Reuters says tech stocks lagged as traders weigh the AI trade (betting on companies tied to AI) and where the Fed is headed. Looking at the prices, Meta fell the most (about -2.9%), followed by Microsoft (about -2%), Amazon, Apple and Nvidia. Google was basically flat. Only the headline is available, so the exact reasons are a bit fuzzy.",
-        "who_it_affects": "Big tech companies and anyone holding them, which includes most index funds. When tech wobbles, the whole market can feel it because these companies are huge.",
-        "analogy": "Think of tech as the popular kids' table at lunch. When they all get nervous at once, the whole cafeteria notices.",
-        "simpler": "Some of the biggest tech companies saw their stock prices drop today. People are not sure if the AI hype will pay off and are worried about what the Fed will do.",
+        "title": "Bitcoin Drops 12.5% on AI-Cracks-Crypto Fears",
+        "category": "crypto",
+        "what_happened": "Bitcoin fell 12.5% after a joint statement from big tech companies (including Amazon, Apple, Google, Microsoft and OpenAI) about moving to post-quantum cryptography, meaning new digital locks built to resist super-powerful code-cracking. The writer argues this signals AI is getting good enough at math to threaten the encryption that protects bitcoin. He also admits there is no evidence anything can break bitcoin's encryption right now.",
+        "who_it_affects": "Bitcoin and other crypto holders, mostly. It could also touch anyone whose money depends on digital security, which is why tech companies are involved.",
+        "analogy": "Imagine your locker has a lock everyone thought was unbreakable, then someone says a master key might exist someday. Nobody has opened your locker yet, but people start moving their stuff out.",
+        "simpler": "Bitcoin is protected by a super-secret math lock. People got scared that smart computer programs might one day pick that lock, so lots of folks sold.",
         "vibe_check": "bearish",
         "scenarios": [
-          "If the Fed keeps sounding hawkish (focused on higher rates), then maybe tech keeps lagging.",
-          "If AI companies show strong earnings or orders, then maybe the AI trade regains its confidence."
+          "If more evidence shows crypto encryption is truly at risk, then maybe selling continues until the crypto world shows a credible upgrade plan.",
+          "If it turns out this is mostly fear and rumor, then maybe prices bounce back as panic fades.",
+          "Heads up: the claim that crypto is headed to zero is one writer's opinion with no timeline, so take that part with a big grain of salt."
         ],
-        "tickers": [
-          "MSFT",
-          "META",
-          "AAPL",
-          "AMZN",
-          "NVDA",
-          "GOOGL"
-        ],
-        "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPbHdBNXBMNnlvcl9RYTJlQVpnZ3c5QjVDb3dySU9Jb0tUNU1HbnlFbmRmTDRtcnZsdzRUU200Uzl3c0FvRVgyUUNTdlFYMEpCUnpKZGk1TkR3UVF6VHRDOU9tcFhCNEM5QkYzU1NneVYtVUNhcV92RGV5WERTQy1WYmxsNA?oc=5"
+        "tickers": [],
+        "source_url": "https://investinglive.com/cryptocurrency/bitcoin-plunges-12-5-as-ai-threatens-the-foundations-of-crypto/",
+        "buzz": 1
       },
       {
-        "title": "Tesla x SpaceX: Merger Rumor vs. Reality Check",
-        "what_happened": "CNBC sources say Tesla and SpaceX are in \"heated negotiations\" and aiming to complete a merger by Christmas. But at Tesla's shareholder meeting, Chair Robyn Denholm said the company hasn't reached a merger agreement with SpaceX. Those two things can both be true: talks can be happening without a final deal.",
-        "who_it_affects": "Tesla shareholders most directly, since a merger could change what they own. TSLA barely moved today (about +0.04%), so investors seem to be waiting for something solid.",
-        "analogy": "It's like two friend groups rumored to merge their lunch tables. People are whispering, one group leader says nothing is signed, and nobody has actually moved their trays yet.",
-        "simpler": "Two big companies might join together, and people say they are talking about it a lot. But one of the bosses said nothing is final yet.",
+        "title": "Nvidia's CEO Gets Grilled in the Senate",
+        "category": "tech",
+        "what_happened": "Nvidia CEO Jensen Huang faced tough questions from US lawmakers about AI chips being smuggled into China, national security concerns, and his alleged affair with a Chinese spy. Huang said AI chips were smuggled into China. NVDA is at $150.57, down about 0.76% today, so no huge panic so far.",
+        "who_it_affects": "Nvidia shareholders first, then the wider AI and chip sector. Tougher rules on chip exports could change who Nvidia can sell to and how much it earns.",
+        "analogy": "It's like the most popular kid in school getting called into the principal's office. Nothing has happened yet, but everyone's wondering if new rules are coming.",
+        "simpler": "A very important chip company boss got asked hard questions by lawmakers about powerful computer chips ending up in a country they shouldn't. People are watching to see if there will be new rules.",
         "vibe_check": "unclear",
         "scenarios": [
-          "If a deal is announced, then maybe Tesla's stock swings a lot as investors work out the terms.",
-          "If talks stall or fall apart, then maybe the rumor excitement fades and the stock settles back."
+          "If lawmakers push stricter chip export rules, then maybe Nvidia's sales and the AI chip sector face more pressure.",
+          "If the hearing mostly stays drama without new rules, then maybe the stock shrugs it off like it mostly did today."
+        ],
+        "tickers": [
+          "NVDA"
+        ],
+        "source_url": "https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss",
+        "buzz": 1
+      },
+      {
+        "title": "Central Banks Everywhere Are Eyeing Rate Hikes",
+        "category": "world",
+        "what_happened": "It's not just the US. Japan's central bank head Ueda flagged that core inflation could top 3% in 2027, raising hike expectations. India's economy grew 7.9%, giving its central bank room to tighten. Euro zone inflation eased from a three-year high but a rate hike still looms. Australia's growth slowed to 1.9%, which complicates its tightening plans.",
+        "who_it_affects": "Global investors and anyone holding international stocks or funds. When many central banks make borrowing pricier at the same time, it can cool growth worldwide and shake up currencies like the yen and the euro.",
+        "analogy": "It's like every teacher in the school cracking down on homework deadlines at once. Some classes (like India's) can handle it, but others (like Australia's) are already stressed.",
+        "simpler": "Lots of countries have prices going up too fast, so their money bosses might make borrowing more expensive. Some countries are strong enough for that, and some are already slowing down.",
+        "vibe_check": "mixed",
+        "scenarios": [
+          "If more central banks keep hiking, then maybe global growth slows and borrowing stays pricey everywhere.",
+          "If growth keeps weakening in places like Australia, then maybe some banks pause their hikes, which could calm markets."
+        ],
+        "tickers": [],
+        "source_url": "https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html",
+        "buzz": 1
+      },
+      {
+        "title": "Tesla x SpaceX: The Merger Rumor That Won't Quit",
+        "category": "companies",
+        "what_happened": "At Tesla's annual shareholder meeting, Chair Robyn Denholm said Tesla hasn't reached a merger agreement with SpaceX. A merger is when two companies combine into one. Elon Musk talked about robot hands, 'magic cats' and the Cybercab, but investors didn't get much new detail on the SpaceX question. TSLA closed at $424.76, basically flat (+0.04%).",
+        "who_it_affects": "Tesla shareholders, since a merger could change what their shares are worth and how the company is run. It could also matter for anyone watching SpaceX, because the two companies would be tied together.",
+        "analogy": "It's like two friend groups rumored to be merging for prom. Everyone's asking about it, the group chat admins say 'nothing's official,' and the meeting was mostly about the decorations.",
+        "simpler": "Two giant companies might join together to become one. Tesla's boss said they haven't agreed to anything yet.",
+        "vibe_check": "unclear",
+        "scenarios": [
+          "if Tesla and SpaceX announce real terms, then maybe the stock moves a lot in either direction as investors judge the deal.",
+          "if talks stay vague or fizzle out, then maybe the rumor fades and attention goes back to Tesla's car and robot projects."
         ],
         "tickers": [
           "TSLA"
         ],
-        "source_url": "https://www.cnbc.com/2026/12/03/tesla-spacex-merger-talk.html"
+        "source_url": "https://www.cnbc.com/2026/12/03/tesla-sa.html",
+        "buzz": 1
       },
       {
-        "title": "Oil Slips $2 as Supply Piles Up and Tankers Get Attacked",
-        "what_happened": "Reuters says oil settled $2 per barrel lower as the market weighs growing supply and attacks on tankers in the Gulf. So there are two forces pulling in opposite directions: more oil available (pushes prices down) and shipping danger (can push prices up). Today, supply won out. Only the headline is available here.",
-        "who_it_affects": "Airlines, shipping companies, and drivers (cheaper oil usually helps them) versus oil producers (it hurts their income). Oil prices also feed into inflation, which matters for the Fed.",
-        "analogy": "It's like a pizza sale: if the cafeteria has a mountain of extra pizza, prices drop. But if someone keeps blocking the delivery truck, people worry about running out.",
-        "simpler": "There is a lot of oil around, so the price went down a bit today. But there is also danger on the ships that carry oil, which could change things.",
+        "title": "Oil Slips $2 as Supply Piles Up and Tankers Get Hit",
+        "category": "commodities",
+        "what_happened": "Oil settled (meaning its closing price for the day) $2 per barrel lower. Traders are weighing growing supply against attacks on tankers in the Gulf. So there's more oil around, but there's also scary news about shipping it.",
+        "who_it_affects": "Drivers and anyone who pays for gas or shipping. Airlines and delivery companies benefit when fuel is cheaper. Oil producers get squeezed. Because the Gulf is a key shipping route, attacks there can quickly change the mood.",
+        "analogy": "Think of a school cafeteria with way too many pizzas (lots of supply), which pushes the price down. Then someone says the delivery truck might get blocked tomorrow, and everyone gets nervous again.",
+        "simpler": "There's a lot of oil to go around, so its price dropped a bit. But some oil ships were attacked, so nobody's totally sure what happens next.",
         "vibe_check": "mixed",
         "scenarios": [
-          "If supply keeps growing and the attacks don't disrupt shipping, then maybe oil keeps drifting lower.",
-          "If tanker attacks get worse, then maybe oil jumps back up because of fears about delivery."
+          "if supply keeps growing and the attacks calm down, then maybe oil prices keep drifting lower.",
+          "if tanker attacks get worse or disrupt shipping, then maybe oil jumps back up despite all the supply."
         ],
         "tickers": [],
-        "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUTNfYW40dGhPUWJtbjlEck5kUWRoQUFZMDFpVEFKM0oyYV9fS25DczdwUnNiNGFWeXNYX1NKelMxUWxLOVVLQ2RueHZyYWtIWVcybjNxeVA1amJxUjFudk1iQ1dlTEtUaEl0Q1VEOEYxVUtSaFgxcUc2NEpyS0F3eTMxR3gxYnRRanVYVER1VHpyeWxENHF1ZTF1UlhkckRFdkp1UXlOQnVVVHFYTGRoVmM3bFFvSzQx?oc=5"
+        "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUTNfYW40dGhPUWJtbjlEck5kUWRoQUFZMDFpVEFKM0oyYV9fS25DczdwUnNiNGFWeXNYX1NKelMxUWxLOVVLQ2RueHZyYWtIWVcybjNxeVA1amJxUjFudk1iQ1dlTEtUaEl0Q1VEOEYxVUtSaFgxcUc2NEpyS0F3eTMxR3gxYnRRanVYVER1VHpyeWxENHF1ZTF1UlhkckRFdkp1UXlOQnVVVHFYTGRoVmM3bFFvSzQx?oc=5",
+        "buzz": 1
       },
       {
-        "title": "Cyber Stocks Pop on New AI Fears",
-        "what_happened": "CNBC's Investing Club says cybersecurity stocks soared on new AI fears, calling it a \"thesis-reaffirming\" day (meaning it backed up what they already believed). Another CNBC note says cybersecurity concerns are crushing bitcoin and hurting the broader stock market. Keep in mind this is commentary from an investing club, so it's one opinion and not a guarantee.",
-        "who_it_affects": "Cybersecurity companies like CrowdStrike and Palo Alto benefit when people get scared about hacks. Bitcoin holders and the wider market took the hit.",
-        "analogy": "When everyone hears about break-ins in the neighborhood, the home alarm company gets super busy.",
-        "simpler": "People are worried about computer attacks made worse by AI. Companies that protect computers are doing well, while other things like bitcoin are doing worse.",
+        "title": "Big Tech Takes an L While the Market Stays Chill",
+        "category": "markets",
+        "what_happened": "Tech stocks lagged as traders weighed the 'AI trade' (betting on companies that benefit from the AI boom) and the Fed path (where the Federal Reserve, the US central bank, might take interest rates next). META fell 2.91%, MSFT 1.98%, AMZN 1.41%, AAPL 1.17% and NVDA 0.76%. SPY, a fund that tracks the S&P 500 (500 big US companies), was basically flat at +0.04%.",
+        "who_it_affects": "Anyone holding big tech directly or through index funds. If your money is in a broad fund, the flat SPY number shows other sectors held things up.",
+        "analogy": "It's like the star athletes on the team all having a rough game while the rest of the squad quietly kept the score even.",
+        "simpler": "Some of the biggest, most popular tech companies saw their stock prices dip today. The overall market barely moved because other companies balanced it out.",
         "vibe_check": "mixed",
         "scenarios": [
-          "If AI-powered threats keep making headlines, then maybe demand and enthusiasm for cyber stocks stay strong.",
-          "If the fears calm down, then maybe the cyber stock jump fades, since fear-driven rallies can cool off fast."
+          "if investors keep doubting the AI trade or expect higher-for-longer interest rates, then maybe tech keeps lagging.",
+          "if the Fed path starts looking friendlier, then maybe tech bounces back. One down day isn't a trend, though."
+        ],
+        "tickers": [
+          "META",
+          "MSFT",
+          "AMZN",
+          "AAPL",
+          "NVDA",
+          "SPY"
+        ],
+        "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPbHdBNXBMNnlvcl9RYTJlQVpnZ3c5QjVDb3dySU9Jb0tUNU1HbnlFbmRmTDRtcnZsdzRUU200Uzl3c0FvRVgyUUNTdlFYMEpCUnpKZGk1TkR3UVF6VHRDOU9tcFhCNEM5QkYzU1NneVYtVUNhcV92RGV5WERTQy1WYmxsNA?oc=5",
+        "buzz": 1
+      },
+      {
+        "title": "GE Vernova Pops on 'Strong Orders' Talk",
+        "category": "companies",
+        "what_happened": "GE Vernova shares climbed after its CEO signaled strong orders (customers lining up to buy its stuff). The CEO also eased worries about the company's exposure to SoftBank, meaning how much it depends on that company. The summary we have doesn't spell out the details, so treat the specifics as unconfirmed.",
+        "who_it_affects": "GE Vernova shareholders first. It could also matter to investors watching companies tied to the AI and energy build-out, though the article doesn't say that outright.",
+        "analogy": "It's like a restaurant owner saying the reservation book is packed, and also that one big customer isn't about to bail. Diners (investors) feel better.",
+        "simpler": "A company's boss said lots of customers want to buy from them, and that a worry people had isn't as big a deal. So its stock price went up.",
+        "vibe_check": "bullish",
+        "scenarios": [
+          "if those strong orders turn into actual sales in upcoming reports, then maybe the stock's good mood sticks.",
+          "if orders slow down or the SoftBank worry comes back, then maybe the pop fades."
+        ],
+        "tickers": [
+          "GEV"
+        ],
+        "source_url": "https://www.cnbc.com/investingclub/2026/12/03/homestretch-nsa-nvidia-ge-vernova.html",
+        "buzz": 1
+      },
+      {
+        "title": "Nvidia's CEO Gets Dragged Into a Spy Story",
+        "category": "politics",
+        "what_happened": "Democratic congressman Gregory Meeks said suspected China spy Alice Huang asked Nvidia CEO Jensen Huang for a job at Nvidia. This came out ahead of more testimony from Jensen Huang on Thursday. The summary doesn't say she got the job or that Nvidia did anything wrong. NVDA closed at $150.57, down 0.76%.",
+        "who_it_affects": "Nvidia and its shareholders, plus the wider AI chip world. Lawmakers' attention on China-related security can lead to more scrutiny of chip companies.",
+        "analogy": "It's like someone claiming a person the school is suspicious of once asked the principal for a job. It's a headline-grabber, but it doesn't prove anything by itself.",
+        "simpler": "A lawmaker said someone accused of spying for China asked Nvidia's boss for a job. We don't know yet if that matters, and Nvidia's boss is set to answer questions.",
+        "vibe_check": "unclear",
+        "scenarios": [
+          "if the testimony turns up real security problems, then maybe Nvidia faces more government scrutiny and its stock gets choppier.",
+          "if it turns out to be just a job request with nothing more, then maybe the story fades fast."
+        ],
+        "tickers": [
+          "NVDA"
+        ],
+        "source_url": "https://www.bbc.co.uk/news/articles/ckqx5ywn9r5lo?at_medium=RSS&at_campaign=rss",
+        "buzz": 1
+      },
+      {
+        "title": "Tesla + SpaceX: The Merger Rumor Nobody Saw Coming",
+        "category": "companies",
+        "what_happened": "CNBC's David Faber reports, citing sources, that Tesla and SpaceX are in \"heated negotiations\" and want to finish a merger by Christmas. Nothing is confirmed officially, and the summary doesn't share any deal terms. Tesla's stock barely budged at $424.76 (+0.04%).",
+        "who_it_affects": "Tesla shareholders, since a merger could change what they own a piece of. It could also matter for anyone who follows Elon Musk's companies or space and EV stocks more broadly.",
+        "analogy": "It's like two friend groups rumored to be merging into one big squad. Everyone's whispering, but nobody has posted the group photo yet, so we don't know who's in charge or who gets what.",
+        "simpler": "Two big companies might join together into one. People are talking about it, but it's not official yet.",
+        "vibe_check": "unclear",
+        "scenarios": [
+          "If the deal is confirmed with clear terms, then maybe Tesla's stock gets a bigger move as investors figure out what they'd own.",
+          "If the talks stall or the Christmas timeline slips, then maybe the hype fades and the stock goes back to trading on regular business news."
+        ],
+        "tickers": [
+          "TSLA"
+        ],
+        "source_url": "https://www.cnbc.com/2026/12/03/tesla-spacex-merger-talk.html",
+        "buzz": 1
+      },
+      {
+        "title": "Bitcoin Slips Under $58K as Fed Hike Chatter Returns",
+        "category": "crypto",
+        "what_happened": "Bitcoin dropped below $58,000, per CoinDesk, as talk resurfaced that the Fed could hike interest rates by 50 basis points (that's half a percentage point). The headline also points to fallout from a Trump Media loan, but we don't have details on that part.",
+        "who_it_affects": "Crypto holders first. Higher interest rates can make risky assets like Bitcoin less appealing, because safer stuff like savings accounts and bonds pay more.",
+        "analogy": "Imagine your school cafeteria suddenly makes the boring, safe meal way tastier. Fewer people are going to line up for the spicy experimental food truck (Bitcoin).",
+        "simpler": "Bitcoin's price fell. Some people think borrowing money could get more expensive, which makes people less excited to buy risky stuff.",
+        "vibe_check": "bearish",
+        "scenarios": [
+          "If the Fed really does raise rates by a big chunk, then maybe risky assets like crypto stay under pressure.",
+          "If the hike talk cools off, then maybe Bitcoin steadies, though this is talk and not a done deal."
+        ],
+        "tickers": [
+          "BTC"
+        ],
+        "source_url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-falls-under-usd58-000-as-50-basis-point-fed-hike-talk-resurfaces",
+        "buzz": 1
+      },
+      {
+        "title": "Cyber Stocks Pop While Crypto Stocks Drop",
+        "category": "tech",
+        "what_happened": "Cybersecurity and quantum computing stocks rallied while crypto stocks fell sharply, as investors worried about security risks from advancing AI. CNBC's Investing Club called it a \"thesis-reaffirming\" day for cybersecurity names like CrowdStrike and Palo Alto.",
+        "who_it_affects": "Cybersecurity companies like CrowdStrike and Palo Alto (the winners today) and crypto-linked stocks (the losers). The fear is that smarter AI could make hacking easier, so people bet on the companies that defend against it.",
+        "analogy": "It's like hearing that lock-picking tools just got way better. Suddenly everyone wants to buy from the lock company, and people get nervous about the house with the flimsy door.",
+        "simpler": "People got worried that computers could get better at breaking into stuff. So they piled into companies that protect things and ran away from crypto.",
+        "vibe_check": "mixed",
+        "scenarios": [
+          "If AI security scares keep making headlines, then maybe cyber stocks keep getting attention.",
+          "If the fear fades, then maybe today's big moves partly reverse, since one-day rallies driven by worry can be short-lived."
         ],
         "tickers": [
           "CRWD",
           "PANW"
         ],
-        "source_url": "https://www.cnbc.com/investingclub/2026/12/03/cyber-stocks-soar-on-new-ai-fears-how-we-view-crowdstrike-palo-alto.html"
+        "source_url": "https://cointelegraph.com/news/crypto-stocks-plunge-cybersecurity-shares-rally-ai-security-fears?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "buzz": 1
+      },
+      {
+        "title": "Goldman Says Micron Is a Buy, Seagate Gets Side-Eye",
+        "category": "companies",
+        "what_happened": "A Goldman Sachs analyst thinks Micron's stock has been unfairly beaten down and now rates it a \"buy.\" He's more cautious on Seagate shares. This is one analyst's opinion, not a guarantee.",
+        "who_it_affects": "Micron and Seagate shareholders, and people watching the chip sector. Analyst upgrades can nudge a stock, but they're just opinions and analysts get things wrong too.",
+        "analogy": "It's like a food critic saying a restaurant got unfairly bad reviews and is worth another visit, while telling you to be careful with the place next door.",
+        "simpler": "A big bank's expert thinks one chip company's stock got too cheap and is worth buying. He's not as excited about another company.",
+        "vibe_check": "mixed",
+        "scenarios": [
+          "If other investors agree with the analyst, then maybe Micron gets some buying interest.",
+          "If the market ignores the call, then maybe nothing much changes, since analyst opinions don't always move prices."
+        ],
+        "tickers": [
+          "MU",
+          "STX"
+        ],
+        "source_url": "https://www.marketwatch.com/story/microns-stock-is-now-a-buy-and-more-of-goldman-sachss-new-calls-on-the-chip-sector-d31622b6?mod=mw_rss_topstories",
+        "buzz": 1
+      },
+      {
+        "title": "Rosebank Oil Field Decision Probably Kicked to Next Year",
+        "category": "politics",
+        "what_happened": "The UK decision on whether to approve the Rosebank oil field will likely be pushed into next year, according to the BBC. Labour MPs are highly divided on the issue. This is a smaller story for the market, with no price data to go on.",
+        "who_it_affects": "Oil and energy companies with UK North Sea interests, and anyone following UK energy policy. A delay means more waiting for a clear answer.",
+        "analogy": "It's like a group chat that can't agree on where to eat, so the decision just gets pushed to next week. Everyone stays hungry and unsure.",
+        "simpler": "The government is arguing about whether to let a company drill for oil in one spot. They'll probably decide later, not now.",
+        "vibe_check": "unclear",
+        "scenarios": [
+          "If the decision slips into next year, then maybe energy investors keep waiting without much change.",
+          "If it's eventually approved or rejected, then maybe UK energy stocks react, but that depends on details we don't have yet."
+        ],
+        "tickers": [],
+        "source_url": "https://www.bbc.co.uk/news/articles/ck7823xn27q9o?at_medium=RSS&at_campaign=rss",
+        "buzz": 1
       }
     ],
     "economy": [
       {
         "name": "Fed interest rate",
         "latest": "3.88%",
-        "explain": "This is the base price of borrowing money in the country, and it hasn't changed from last time. Think of it as the cover charge to get into the club: it affects what you pay on loans and what banks pay you on savings.",
-        "vibe_check": "unclear"
+        "explain": "This is the base price of borrowing money in the US, and it affects loan, credit card, and savings rates. Think of it like the main thermostat for the economy: higher means cooler, and it hasn't changed lately.",
+        "vibe_check": "mixed"
       },
       {
         "name": "Inflation (yearly price change)",
         "latest": "3.72%",
-        "explain": "Prices are rising faster than before (it was 3.35%), so your money buys a bit less than it used to. It's like your favorite snack getting pricier while your allowance stays the same.",
+        "explain": "Prices are about 3.72% higher than a year ago, so your paycheck buys a little less than before. It's like your favorite snack getting pricier while the bag stays the same size, and it's trending up from 3.35%.",
         "vibe_check": "bearish"
       },
       {
         "name": "Unemployment rate",
         "latest": "4.10%",
-        "explain": "A little fewer people are out of work than before (it was 4.20%), which is good news for job seekers. It's like more kids getting picked for the team.",
+        "explain": "About 4.1 out of every 100 people who want a job can't find one, and it ticked down from 4.2%. That's like a game of musical chairs where almost everyone still finds a seat.",
         "vibe_check": "bullish"
       },
       {
         "name": "10-year Treasury yield",
         "latest": "5.07%",
-        "explain": "This is what the government pays to borrow money for 10 years, and it affects mortgage and loan rates too. It's like a super safe savings deal: when it pays more, riskier things like stocks have to look more attractive to compete.",
+        "explain": "This is what the US government pays to borrow money for 10 years, and it sets the tone for mortgage and loan rates. It's like the VIP price tag for borrowing: when it's high, everything else gets pricier, and stocks can feel the squeeze.",
         "vibe_check": "bearish"
       },
       {
         "name": "Yield curve (10yr minus 2yr)",
         "latest": "0.22%",
-        "explain": "This is the gap between long-term and short-term government borrowing rates, and it's slightly positive. Think of it like a normal line at lunch: waiting longer usually pays more, and when that flips, people get nervous about the economy.",
+        "explain": "This compares long-term vs short-term borrowing rates, and it's slightly positive, which is the normal setup. It's like a store charging a bit more for a long-term layaway plan than a short one, which is what you'd expect.",
         "vibe_check": "mixed"
       },
       {
         "name": "Economic growth (yearly GDP change)",
         "latest": "2.29%",
-        "explain": "The economy is growing a little faster than before (it was 2.19%), which usually means more jobs and business activity. It's like a class average creeping up a bit, which is nice but not a huge leap.",
+        "explain": "The US economy produced about 2.29% more stuff and services than a year earlier, and growth is creeping up slightly. It's like a class average rising a little: not a perfect score, but solid and steady.",
         "vibe_check": "bullish"
       }
     ],
     "kr_stories": [
       {
-        "title": "KOSPI Is Back Above 5,500 and Chip Stocks Are Leading the Comeback",
-        "what_happened": "KOSPI (South Korea's main stock index, basically a scoreboard for the biggest companies on the Korean exchange) closed at 5518.27 on Dec 3, up 3.17%. That was its 6th straight winning day and its first time near 5,500 in about a month. Foreign investors started buying again, and Samsung Electronics and SK Hynix both climbed back to 200,000 won and 1,300,000 won per share. Headlines say both stocks were up again early on Dec 4, for 7 straight days of gains. The watchlist now shows KOSPI at 5597.45 (+4.65%) and KOSDAQ, the smaller-company index, at 749.5 (+2.36%).",
-        "who_it_affects": "Mostly chipmakers like Samsung Electronics and SK Hynix, since they're huge parts of KOSPI and moved first. It also affects anyone with a Korea index fund, because those two stocks carry a lot of weight in the index. Foreign investors are a big deal here because when they buy, prices tend to get a boost.",
-        "analogy": "KOSPI is like the class average, and Samsung and SK Hynix are the two students with the heaviest grades. When they ace a test, the whole average jumps, even if the other students had a normal day.",
-        "simpler": "Korea's biggest stock scoreboard went up for several days in a row. Two giant chip companies helped it climb the most.",
+        "title": "KOSPI Is On a Win Streak and Chip Stocks Are Back",
+        "category": "markets",
+        "what_happened": "KOSPI (South Korea's main stock index, basically a scoreboard for the biggest companies on the Korean exchange) rose for 6 days in a row. On Dec 3 it closed at 5,518.27, up 3.17%, its first time back above the 5,500 level in about a month. Foreign investors started buying again, and Samsung Electronics and SK Hynix both climbed back to around 200,000 and 1.3 million won per share. On Dec 4 the streak reached a 7th day, with KOSPI trying to push past 5,600. The price data shows it at 5,668.65, and KOSDAQ (the index for smaller, more growth-focused companies) was reported as flat in the morning.",
+        "who_it_affects": "Chipmakers like Samsung Electronics and SK Hynix are the stars here, and they carry a lot of weight in KOSPI. Anyone holding Korean stocks or a Korea index fund also feels it. Foreign investors matter because when big overseas money flows in, prices tend to get a boost.",
+        "analogy": "Think of KOSPI like a class group chat's mood. Samsung and SK Hynix are the two loudest friends, so when they get hyped, the whole chat feels hyped. But a 7-day streak can also mean everyone's tired and due for a breather.",
+        "simpler": "Korea's big stock scoreboard went up 7 days in a row, mostly because two giant computer-chip companies got more popular. Investors from other countries started buying again, which helped push prices up.",
         "vibe_check": "bullish",
         "scenarios": [
-          "If foreign investors keep buying, then maybe the rally keeps going and chip stocks hold their recent gains.",
-          "If foreign investors turn into sellers again, then maybe prices slip back, because this streak leans on a few giant stocks.",
-          "A winning streak doesn't mean the next day is a winner. Streaks end all the time and nobody can call the exact day."
+          "If foreign investors keep buying, then maybe chip stocks and KOSPI can hold these higher levels.",
+          "If foreign buying slows or investors decide to cash in after a long streak, then maybe prices pull back a bit.",
+          "If US stocks stay choppy (they ended mixed overnight on AI-related security worries), then maybe Korean tech stocks feel some of that nervousness too."
         ],
         "tickers": [
           "005930",
           "000660"
         ],
-        "source_url": "https://www.segye.com/newsView/20261203518641"
+        "source_url": "https://www.segye.com/newsView/20261203518641",
+        "buzz": 1
       },
       {
-        "title": "The Won Is Getting Stronger and Japan's Yen Is Not",
-        "what_happened": "Korean exporters have been selling lots of the dollars they earn (swapping them for won), which helped the won's real value recover in the second half of the year. Meanwhile the Japanese yen kept getting weaker. As a result, the gap between Korea's and Japan's 'real effective exchange rate' hit the biggest level since records began. That's a measure of a currency's strength after adjusting for prices and trade partners. Korea's figure for October was 95.05 (2020 = 100), the highest in about 2 years and 1 month. Separately, iM Securities forecasts the dollar could fall to the 1,200 won range next year and the yen could drop below 800 won per 100 yen.",
-        "who_it_affects": "Exporters like chipmakers, because a stronger won means their dollar earnings convert into fewer won. Travelers and online shoppers, because a stronger won makes foreign trips and imports cheaper. Anyone Korean planning a trip to Japan, since the yen is cheap right now.",
-        "analogy": "Think of currencies like school lunch tokens. If your token suddenly buys more pizza than your friend's token does, you're feeling rich in the cafeteria, but the pizza shop owner who gets paid in your tokens isn't thrilled.",
-        "simpler": "Korea's money can buy more foreign stuff now, while Japan's money can buy less. That's good for shopping abroad and a little annoying for companies that sell things overseas.",
+        "title": "Could the Won Get Even Stronger Next Year?",
+        "category": "economy",
+        "what_happened": "iM Securities says the Korean won could keep strengthening for a while, helped by strong chip exports. They forecast the exchange rate in the 1,200s won per US dollar next year. They also say the yen could fall below 800 won per 100 yen. These are one firm's predictions, not guarantees.",
+        "who_it_affects": "Exporters like chipmakers earn dollars abroad, so a stronger won can shrink what those dollars are worth back home. Travelers, online shoppers buying from abroad, and importers benefit because foreign things get cheaper. Anyone planning a trip to Japan would see yen prices drop in won terms.",
+        "analogy": "The exchange rate is like a vending machine price. If a dollar costs 1,343 won today and later costs 1,250, your won buys more dollars, like the same coin suddenly getting you a bigger snack.",
+        "simpler": "The money used in Korea might become more powerful compared with American money next year. That would make stuff from other countries cheaper for people in Korea, but it's only a guess by one company.",
         "vibe_check": "mixed",
         "scenarios": [
-          "If the won keeps getting stronger like iM Securities expects, then maybe imports and trips abroad get cheaper while exporters see slimmer profits when they convert dollars to won.",
-          "If exporters slow their dollar-selling, then maybe the won's strength fades. The iM forecast is just one firm's opinion, not a sure thing."
+          "If chip exports stay strong, then maybe the won keeps getting stronger, which helps import shoppers and travelers.",
+          "If chip exports cool off, then maybe the won stops strengthening and this forecast misses.",
+          "If the won gets a lot stronger, then maybe exporters earn less in won terms, which could weigh on their profits."
         ],
-        "tickers": [],
-        "source_url": "https://www.segye.com/newsView/20261203516885"
+        "tickers": [
+          "005930",
+          "000660"
+        ],
+        "source_url": "https://www.yna.co.kr/view/AKR20261204026000008",
+        "buzz": 1
       },
       {
-        "title": "Trump Pushes the Fed to Cut Rates, and Korea Is Watching",
-        "what_happened": "On Dec 3 (US time), US President Donald Trump spoke by phone with Fed Chair Kevin Warsh. The Fed is America's central bank, the group that sets the main interest rate (the price of borrowing money). Per the headline, Trump said the Fed should cut rates instead of worrying about 'inflation yips', his phrase for being too jumpy about rising prices. The article summary is short, so we don't know what Warsh said back or whether anything will change.",
-        "who_it_affects": "Pretty much every market, including Korea's. Lower US rates can push money toward riskier assets like stocks and can weaken the dollar, which matters for foreign investors deciding whether to buy Korean shares. It also affects the won and the stock prices of growth-focused companies like tech.",
-        "analogy": "The Fed is like the school's thermostat manager. Trump is the loud student yelling 'turn the heat up!' while the manager decides based on the actual temperature (prices), not on who's loudest.",
-        "simpler": "The US president told the people who control how expensive borrowing money is that he wants it cheaper. They get to decide, not him.",
+        "title": "Biggest US Bank Failure in 2 Years Shakes Nerves",
+        "category": "world",
+        "what_happened": "A US bank called United Fidelity Bank was shut down, the biggest US bank failure in about two years. Hana Securities says the cause was bad apartment loans, meaning borrowers struggling to repay as interest rates stayed high. The article snippet doesn't give more detail, so we don't know yet how far this could spread.",
+        "who_it_affects": "Banks with lots of real estate loans are the most exposed, and so are investors in those banks. Korean investors may feel some of it indirectly, since big bank news can change how nervous global markets feel, though one failure doesn't automatically mean a crisis.",
+        "analogy": "Imagine a friend who lent money to lots of people in the group, and a bunch of them can't pay it back. That friend runs out of cash, and everyone starts wondering who else lent too much.",
+        "simpler": "A bank in America had to close because many people who borrowed money for apartments couldn't pay it back. People are watching to see if other banks have the same problem.",
         "vibe_check": "unclear",
         "scenarios": [
-          "If the Fed actually cuts rates, then maybe borrowing gets cheaper and foreign money flows into stocks like Korea's, though it could also reignite price worries.",
-          "If the Fed ignores the pressure, then maybe markets stay choppy as investors wonder about the Fed's independence and the rate path.",
-          "Talk isn't action. A phone call and a public opinion don't change rates by themselves."
+          "If this stays a one-off, then maybe markets shrug it off pretty quickly.",
+          "If more banks reveal similar real estate loan problems, then maybe investors get more cautious and stocks wobble.",
+          "If high interest rates stay in place, then maybe borrowers keep struggling, which would keep this risk in the news."
         ],
         "tickers": [],
-        "source_url": "https://www.yna.co.kr/view/AKR20261204009800071"
+        "source_url": "https://www.yna.co.kr/view/AKR20261204031600008",
+        "buzz": 1
       }
     ],
     "kr_economy": [
       {
         "name": "USD/KRW exchange rate (won per $1)",
         "latest": "1343.12 KRW",
-        "explain": "This says one US dollar costs about 1,343 won, so a higher number means the won is weaker. It's like a snack that costs a bit more of your allowance, which matters if you're buying foreign stuff or traveling abroad. This reading is from Nov 23 and barely moved from the previous 1342.41 KRW, so it may not reflect the won's recent strength.",
-        "vibe_check": "unclear"
+        "explain": "This says you need about 1,343 won to buy one US dollar, which matters when you shop online from US sites or travel abroad. It's like a price tag on a dollar: the lower the number, the cheaper the dollar. The latest reading is a tiny bit higher than the previous 1342.41, and it's dated Nov 23, so it's a bit behind the latest news.",
+        "vibe_check": "mixed"
+      }
+    ]
+  },
+  "ko": {
+    "stories": [
+      {
+        "title": "고용보고서 D-day: 연준이 지켜보고 있어요",
+        "category": "economy",
+        "what_happened": "11월 고용보고서가 오늘 1330 GMT에 나와요. 전문가들은 새 일자리가 약 86k~90k개 늘었을 거라고 봐요(지난번엔 165k였어요). 실업률은 4.1%로 그대로, 임금은 전달보다 0.3% 오를 걸로 예상해요. 이번 주 일자리 힌트는 좀 뒤죽박죽이었어요. 구인 건수(JOLTS)는 7.739 million으로 2024년 5월 이후 최고였는데, 서비스업 채용은 식었고 감원 발표는 10월보다 71% 뛰었어요.",
+        "who_it_affects": "주식이나 퇴직연금 계좌 있는 사람이면 거의 다 해당돼요. 특히 금리에 민감한 기술주(돈 빌리는 비용이 오르면 가치가 타격받는 회사들)와 금이 크게 흔들려요. 달러와 국채 금리도 출렁일 수 있어요. 오늘 가격 데이터에선 META가 약 2.9%, MSFT가 약 2% 내려서 기술주는 벌써 살짝 불안해 보여요.",
+        "analogy": "조별과제 점수 기다리는 기분이에요. 점수가 좋으면 좋은데, 너무 완벽하면 교수님이 기말을 더 빡세게 낼 수도 있어요. 점수가 폭망이면 학점 자체가 걱정되고요 ㅋㅋ",
+        "simpler": "오늘은 지난달에 사람들이 새 일자리를 얼마나 얻었는지 발표하는 날이에요. 돈의 가격을 정하는 어른들이 이 숫자를 보고 다음에 뭘 할지 정하기 때문에 다들 엄청 지켜보고 있어요.",
+        "vibe_check": "mixed",
+        "scenarios": [
+          "만약 일자리와 임금이 확 세게 나오면, 투자자들이 금리 인상이 더 빨리 올 거라고 볼 수 있고, 그러면 달러와 국채 금리는 오르고 금과 기술주는 눌릴 수도 있어요.",
+          "만약 일자리가 살짝 약하고 임금 상승도 잠잠하면, 금리 인상 걱정이 식어서 월가와 금이 숨 돌릴 수도 있어요.",
+          "만약 보고서가 진짜 별로면, 걱정이 금리 인상에서 경제가 진짜 힘든 거 아니냐로 바뀔 수 있어요. 그건 주식에도 좋은 소식이 아니에요."
+        ],
+        "tickers": [
+          "SPY",
+          "MSFT",
+          "META"
+        ],
+        "source_url": "https://investinglive.com/news/there-s-only-one-game-in-town-for-markets-today/",
+        "buzz": 1
+      },
+      {
+        "title": "연준 금리 인상 유력, 물가는 안 식는 중",
+        "category": "economy",
+        "what_happened": "로이터에 따르면 연준(미국 중앙은행)이 이번 달에 금리를 올리고 내년 초에 또 올릴 가능성이 커요. 트레이더들은 다음 주 25 베이시스포인트(0.25%) 인상을 이미 100% 가격에 반영했어요. 연준이 제일 중요하게 보는 물가 지표인 PCE 물가지수(일상 물가가 얼마나 빨리 오르는지 보여주는 숫자)는 10월에 3.8%로 발표됐어요.",
+        "who_it_affects": "대출, 신용카드, 저축 계좌가 있는 사람 모두, 그리고 성장주와 기술주 투자자에게 영향이 가요. 금리가 오르면 돈 빌리기가 비싸지고, 회사의 미래 이익이 지금 기준으로는 덜 값져 보일 수 있어요. 10년 만기 국채 수익률(정부가 10년 동안 돈 빌릴 때 주는 이자)도 5% 위라서 부담이 더해져요.",
+        "analogy": "물가는 끓어 넘치는 라면 냄비고, 금리 인상은 불을 줄이는 거예요. 근데 너무 확 줄이면 라면이 다 식어버릴 수 있어요.",
+        "simpler": "물건 값이 꽤 빨리 오르고 있어서, 돈을 관리하는 사람들이 돈 빌리는 걸 더 비싸게 만들어 속도를 늦추려고 해요. 그러면 대출 같은 게 더 비싸질 수 있어요.",
+        "vibe_check": "bearish",
+        "scenarios": [
+          "만약 물가가 3.8% 근처에 계속 머물면, 연준이 2027년까지 계속 올릴 수도 있고, 그러면 기술주 부담과 높은 대출 비용이 이어질 수 있어요.",
+          "만약 앞으로 나올 보고서에서 물가가 식으면, 연준이 속도를 늦추거나 쉬어갈 수 있고 주식도 숨통이 트일 수 있어요.",
+          "이번 인상은 이미 다들 예상한 거라서, 인상 자체보다 연준의 말투와 내년 초에 대한 힌트가 더 중요할 수 있어요."
+        ],
+        "tickers": [
+          "SPY"
+        ],
+        "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNnhKS25mWWg1TEpHZXVWN2hkRDdaQk55R0hyM1Baa1hpVW1QZ2Rnak1TNVVOWk8zUGZYdzhGU1BoVWRKbFJ5SUg5WnpzUExSWlBDSVUxRlFoXzFMU2JzLVlTLTNSQ3VMbXhCb2hLU0VnVU1jX1JodU9QbkVFMmhnOGFQMjFidzZ1ZklDX2lhN1MyVVpSQU1lLURSMW5RRzM0QTlvNA?oc=5",
+        "buzz": 1
+      },
+      {
+        "title": "AI가 암호를 뚫는다고? 비트코인 12.5% 떡락",
+        "category": "crypto",
+        "what_happened": "아마존, 애플, 구글, 마이크로소프트, OpenAI 등 빅테크가 공동 성명으로 양자내성암호(post-quantum cryptography, 초강력 코드 해독기에도 버티도록 만든 새 디지털 자물쇠)로 갈아타겠다고 밝히자 비트코인이 12.5% 떨어졌어요. 글쓴이는 AI가 수학을 엄청 잘하게 돼서 비트코인을 지키는 암호화가 위험해질 수 있다는 신호라고 주장해요. 다만 지금 당장 비트코인 암호를 깰 수 있다는 증거는 없다고 본인도 인정해요.",
+        "who_it_affects": "주로 비트코인과 다른 암호화폐 보유자들이에요. 디지털 보안에 돈이 걸린 모든 사람에게도 영향이 갈 수 있어서 빅테크가 이 얘기에 끼어 있는 거예요.",
+        "analogy": "다들 절대 안 뚫린다고 믿던 사물함 자물쇠가 있는데, 누가 언젠가 마스터키가 생길 수도 있다고 말한 거예요. 아직 아무도 안 열었는데 사람들이 슬슬 짐을 빼기 시작하는 거죠.",
+        "simpler": "비트코인은 아주 비밀스러운 수학 자물쇠로 지켜지고 있어요. 똑똑한 컴퓨터 프로그램이 언젠가 그 자물쇠를 풀까 봐 겁먹은 사람들이 많이 팔았어요.",
+        "vibe_check": "bearish",
+        "scenarios": [
+          "만약 암호화폐 암호가 진짜 위험하다는 증거가 더 나오면, 믿을 만한 업그레이드 계획이 나올 때까지 매도가 이어질 수도 있어요.",
+          "만약 대부분 공포와 루머로 밝혀지면, 패닉이 가라앉으면서 가격이 반등할 수도 있어요.",
+          "참고로 암호화폐가 0원이 된다는 말은 한 글쓴이의 의견일 뿐이고 시점도 없어요. 그 부분은 한 스푼 덜어서 들으세요."
+        ],
+        "tickers": [],
+        "source_url": "https://investinglive.com/cryptocurrency/bitcoin-plunges-12-5-as-ai-threatens-the-foundations-of-crypto/",
+        "buzz": 1
+      },
+      {
+        "title": "엔비디아 CEO, 상원에서 탈탈 털렸어요",
+        "category": "tech",
+        "what_happened": "엔비디아 CEO 젠슨 황이 미국 의원들에게 매운 질문을 받았어요. AI 칩이 중국으로 밀반입된 문제, 국가안보 우려, 중국 스파이와의 불륜 의혹까지 나왔어요. 황은 AI 칩이 중국으로 밀반입됐다고 말했어요. NVDA는 $150.57로 오늘 약 0.76% 내려서, 아직까진 큰 패닉은 아니에요.",
+        "who_it_affects": "먼저 엔비디아 주주들, 그다음 AI와 반도체 업계 전체예요. 칩 수출 규제가 빡세지면 엔비디아가 누구에게 팔 수 있는지, 얼마나 벌지가 달라질 수 있어요.",
+        "analogy": "학교에서 제일 인기 많은 친구가 교무실에 불려간 느낌이에요. 아직 아무 일도 안 일어났지만 새 교칙이 생기는 거 아니냐고 다들 수군거리는 중이죠.",
+        "simpler": "아주 중요한 칩 회사의 대표가, 강력한 컴퓨터 칩이 가면 안 되는 나라로 갔다는 문제로 의원들에게 어려운 질문을 받았어요. 새 규칙이 생길지 다들 지켜보고 있어요.",
+        "vibe_check": "unclear",
+        "scenarios": [
+          "만약 의원들이 더 엄격한 칩 수출 규제를 밀어붙이면, 엔비디아 매출과 AI 칩 업계가 더 압박받을 수도 있어요.",
+          "만약 청문회가 새 규칙 없이 드라마로만 끝나면, 오늘처럼 주가가 별일 없다는 듯 넘길 수도 있어요."
+        ],
+        "tickers": [
+          "NVDA"
+        ],
+        "source_url": "https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss",
+        "buzz": 1
+      },
+      {
+        "title": "전 세계 중앙은행들이 금리 인상 눈치 보는 중",
+        "category": "world",
+        "what_happened": "미국만 그런 게 아니에요. 일본 중앙은행 총재 우에다는 근원 물가가 2027년에 3%를 넘을 수 있다고 말해서 인상 기대가 커졌어요. 인도 경제는 7.9% 성장해서 중앙銀행이 금리를 올릴 여유가 생겼고요. 유로존 물가는 3년 만의 최고치에서 내려왔지만 금리 인상 가능성은 여전해요. 호주 성장률은 1.9%로 둔화돼서 긴축 계획이 복잡해졌어요.",
+        "who_it_affects": "글로벌 투자자와 해외 주식이나 펀드를 가진 사람들이에요. 여러 중앙은행이 동시에 돈 빌리는 비용을 올리면 세계 성장이 식을 수 있고, 엔화나 유로 같은 통화도 흔들릴 수 있어요.",
+        "analogy": "학교 선생님들이 전부 동시에 과제 마감을 빡세게 조이는 느낌이에요. 인도 반처럼 버틸 만한 반도 있고, 호주 반처럼 이미 지쳐 있는 반도 있어요.",
+        "simpler": "여러 나라에서 물건 값이 너무 빨리 올라서, 돈을 관리하는 곳들이 돈 빌리기를 더 비싸게 만들 수도 있어요. 어떤 나라는 버틸 만하고, 어떤 나라는 벌써 힘이 빠지고 있어요.",
+        "vibe_check": "mixed",
+        "scenarios": [
+          "만약 더 많은 중앙은행이 계속 금리를 올리면, 세계 성장이 느려지고 어디서나 대출이 비싸질 수도 있어요.",
+          "만약 호주 같은 곳에서 성장이 계속 약해지면, 일부 은행은 인상을 멈출 수 있고 시장이 진정될 수도 있어요."
+        ],
+        "tickers": [],
+        "source_url": "https://www.cnbc.com/2026/11/30/japan-inflation-boj-kazuo-ueda.html",
+        "buzz": 1
+      },
+      {
+        "title": "테슬라 x 스페이스X: 끝나지 않는 합병 썰",
+        "category": "companies",
+        "what_happened": "테슬라 연례 주주총회에서 로빈 덴홀름 의장이 테슬라가 스페이스X와 합병 합의에 도달한 적 없다고 말했어요. 합병은 두 회사가 하나로 합쳐지는 걸 뜻해요. 일론 머스크는 로봇 손, '마법 고양이', 사이버캡 얘기를 했지만 스페이스X 질문에 대한 새로운 정보는 별로 없었어요. TSLA는 $424.76에 마감했고 거의 보합(+0.04%)이었어요.",
+        "who_it_affects": "테슬라 주주들이요. 합병이 되면 내 주식의 가치와 회사 운영 방식이 달라질 수 있거든요. 두 회사가 엮이게 되니까 스페이스X를 지켜보는 사람들한테도 중요할 수 있어요.",
+        "analogy": "두 친구 그룹이 졸업파티 때문에 합친다는 소문이 도는 것과 비슷해요. 다들 궁금해하고, 단톡방 방장은 '아직 확정 아님'이라고 하는데, 정작 모임에서는 장식 얘기만 한 느낌이에요 ㅋㅋ",
+        "simpler": "엄청 큰 회사 두 곳이 하나로 합쳐질지도 모른다는 소문이 있어요. 테슬라 대표는 아직 아무것도 합의하지 않았다고 했어요.",
+        "vibe_check": "unclear",
+        "scenarios": [
+          "만약 테슬라와 스페이스X가 진짜 합병 조건을 발표하면, 투자자들이 딜을 평가하면서 주가가 어느 쪽으로든 크게 움직일 수 있어요.",
+          "만약 얘기가 계속 애매하거나 흐지부지되면, 소문이 사그라들고 관심이 다시 테슬라의 자동차와 로봇 프로젝트로 돌아갈 수 있어요."
+        ],
+        "tickers": [
+          "TSLA"
+        ],
+        "source_url": "https://www.cnbc.com/2026/12/03/tesla-sa.html",
+        "buzz": 1
+      },
+      {
+        "title": "공급은 넘치고 유조선은 공격받고, 유가 $2 하락",
+        "category": "commodities",
+        "what_happened": "유가가 배럴당 $2 내려서 마감(settled, 그날의 종가)했어요. 트레이더들은 늘어나는 공급량과 걸프 지역 유조선 공격 소식을 같이 저울질하고 있어요. 기름은 많아졌는데 운송이 불안하다는 소식도 있는 상황이에요.",
+        "who_it_affects": "주유할 때나 배송비를 내는 모든 사람이요. 연료가 싸지면 항공사와 배송 회사는 이득을 보고, 산유 회사들은 타격을 받아요. 걸프는 핵심 운송 길목이라 이쪽 공격 소식은 시장 분위기를 확 바꿀 수 있어요.",
+        "analogy": "학교 급식실에 피자가 너무 많이 남아서 가격이 떨어지는 상황이라고 보면 돼요. 그런데 누가 내일 배달 트럭이 길 막힐 수도 있다고 하면 다들 다시 불안해지죠.",
+        "simpler": "기름이 넉넉해서 가격이 조금 내려갔어요. 그런데 기름을 실은 배들이 공격받아서 앞으로 어떻게 될지는 아무도 확실히 몰라요.",
+        "vibe_check": "mixed",
+        "scenarios": [
+          "만약 공급이 계속 늘고 공격이 잠잠해지면, 유가가 계속 슬금슬금 내려갈 수 있어요.",
+          "만약 유조선 공격이 심해지거나 운송에 차질이 생기면, 공급이 많아도 유가가 다시 튀어오를 수 있어요."
+        ],
+        "tickers": [],
+        "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUTNfYW40dGhPUWJtbjlEck5kUWRoQUFZMDFpVEFKM0oyYV9fS25DczdwUnNiNGFWeXNYX1NKelMxUWxLOVVLQ2RueHZyYWtIWVcybjNxeVA1amJxUjFudk1iQ1dlTEtUaEl0Q1VEOEYxVUtSaFgxcUc2NEpyS0F3eTMxR3gxYnRRanVYVER1VHpyeWxENHF1ZTF1UlhkckRFdkp1UXlOQnVVVHFYTGRoVmM3bFFvSzQx?oc=5",
+        "buzz": 1
+      },
+      {
+        "title": "빅테크는 휘청, 시장 전체는 느긋",
+        "category": "markets",
+        "what_happened": "기술주들이 부진했어요. 투자자들이 'AI 트레이드'(AI 붐 덕을 볼 회사에 거는 투자)와 연준의 금리 경로(미국 중앙은행인 연방준비제도가 금리를 어떻게 움직일지)를 저울질했거든요. META는 2.91%, MSFT는 1.98%, AMZN은 1.41%, AAPL은 1.17%, NVDA는 0.76% 하락했어요. S&P 500(미국 대형주 500개)을 따라가는 펀드인 SPY는 +0.04%로 거의 보합이었어요.",
+        "who_it_affects": "빅테크를 직접 갖고 있거나 인덱스 펀드로 투자한 사람들이요. 넓게 분산된 펀드에 투자했다면, SPY가 보합이라는 건 다른 업종들이 버텨줬다는 뜻이에요.",
+        "analogy": "팀의 에이스 선수들이 다 같이 컨디션이 안 좋았는데, 나머지 선수들이 조용히 점수를 맞춰준 경기 같아요.",
+        "simpler": "제일 크고 인기 많은 기술 회사들의 주식 가격이 오늘 조금 내려갔어요. 다른 회사들이 균형을 잡아줘서 시장 전체는 거의 안 움직였어요.",
+        "vibe_check": "mixed",
+        "scenarios": [
+          "만약 투자자들이 AI 트레이드를 계속 의심하거나 높은 금리가 오래 갈 거라고 보면, 기술주가 계속 부진할 수 있어요.",
+          "만약 연준 경로가 더 우호적으로 보이기 시작하면, 기술주가 반등할 수 있어요. 다만 하루 떨어졌다고 추세는 아니에요."
+        ],
+        "tickers": [
+          "META",
+          "MSFT",
+          "AMZN",
+          "AAPL",
+          "NVDA",
+          "SPY"
+        ],
+        "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPbHdBNXBMNnlvcl9RYTJlQVpnZ3c5QjVDb3dySU9Jb0tUNU1HbnlFbmRmTDRtcnZsdzRUU200Uzl3c0FvRVgyUUNTdlFYMEpCUnpKZGk1TkR3UVF6VHRDOU9tcFhCNEM5QkYzU1NneVYtVUNhcV92RGV5WERTQy1WYmxsNA?oc=5",
+        "buzz": 1
+      },
+      {
+        "title": "GE 버노바, '주문 탄탄' 발언에 떡상",
+        "category": "companies",
+        "what_happened": "GE 버노바 CEO가 강한 주문(고객들이 물건을 사려고 줄 서 있는 상태)을 언급하자 주가가 올랐어요. CEO는 소프트뱅크 노출도, 즉 그 회사에 얼마나 의존하는지에 대한 걱정도 덜어줬어요. 제공된 요약에는 자세한 내용이 없어서 구체적인 부분은 확인되지 않은 걸로 봐야 해요.",
+        "who_it_affects": "일단 GE 버노바 주주들이요. AI와 에너지 인프라 확장에 엮인 회사를 지켜보는 투자자들한테도 중요할 수 있지만, 기사에 그렇게 직접 나와 있지는 않아요.",
+        "analogy": "식당 사장님이 예약 장부가 꽉 찼고, 큰 단골 한 명이 갑자기 떠날 일도 없다고 말하는 것과 비슷해요. 손님(투자자)들이 안심하죠.",
+        "simpler": "어떤 회사의 대표가 사고 싶어 하는 고객이 많다고 했고, 사람들이 걱정하던 일도 그렇게 큰 문제는 아니라고 했어요. 그래서 주가가 올랐어요.",
+        "vibe_check": "bullish",
+        "scenarios": [
+          "만약 그 강한 주문이 다음 실적 발표에서 실제 매출로 이어지면, 주가의 좋은 분위기가 이어질 수 있어요.",
+          "만약 주문이 둔화되거나 소프트뱅크 걱정이 다시 나오면, 오른 폭이 사라질 수 있어요."
+        ],
+        "tickers": [
+          "GEV"
+        ],
+        "source_url": "https://www.cnbc.com/investingclub/2026/12/03/homestretch-nsa-nvidia-ge-vernova.html",
+        "buzz": 1
+      },
+      {
+        "title": "엔비디아 CEO, 스파이 스토리에 소환됨",
+        "category": "politics",
+        "what_happened": "민주당 그레고리 믹스 하원의원이 중국 스파이로 의심받는 앨리스 황이 엔비디아 CEO 젠슨 황에게 엔비디아 일자리를 요청했다고 밝혔어요. 이 얘기는 목요일 젠슨 황의 추가 증언을 앞두고 나왔어요. 요약에는 그녀가 일자리를 얻었다거나 엔비디아가 잘못했다는 내용은 없어요. NVDA는 $150.57에 마감했고 0.76% 하락했어요.",
+        "who_it_affects": "엔비디아와 주주들, 그리고 AI 칩 업계 전체요. 의원들이 중국 관련 안보에 관심을 두면 칩 회사들에 대한 감시가 더 심해질 수 있어요.",
+        "analogy": "학교에서 수상하다고 찍힌 사람이 예전에 교장 선생님께 일자리를 부탁했다는 말이 도는 상황이에요. 화제가 되긴 하지만, 그것만으로 뭘 증명하진 않아요.",
+        "simpler": "중국을 위해 스파이 짓을 했다고 의심받는 사람이 엔비디아 대표에게 일자리를 부탁했다고 어떤 의원이 말했어요. 이게 중요한 일인지는 아직 몰라요. 엔비디아 대표는 질문에 답할 예정이에요.",
+        "vibe_check": "unclear",
+        "scenarios": [
+          "만약 증언에서 진짜 보안 문제가 드러나면, 엔비디아가 정부의 감시를 더 받고 주가 변동도 심해질 수 있어요.",
+          "만약 그냥 일자리 요청일 뿐 다른 건 없었다고 밝혀지면, 이 이슈는 금방 잊힐 수 있어요."
+        ],
+        "tickers": [
+          "NVDA"
+        ],
+        "source_url": "https://www.bbc.co.uk/news/articles/ckqx5ywn9r5lo?at_medium=RSS&at_campaign=rss",
+        "buzz": 1
+      },
+      {
+        "title": "테슬라 + 스페이스X, 아무도 예상 못 한 합병설",
+        "category": "companies",
+        "what_happened": "CNBC의 데이비드 파버가 취재원을 인용해, 테슬라와 스페이스X가 'heated negotiations'(뜨거운 협상)를 하고 있고 크리스마스까지 합병(두 회사가 하나로 합쳐지는 것)을 끝내고 싶어 한다고 전했어요. 공식 확인은 아직 없고, 거래 조건도 공개된 게 없어요. 테슬라 주가는 $424.76(+0.04%)으로 거의 움직이지 않았어요.",
+        "who_it_affects": "테슬라 주주들이 가장 직접적이에요. 합병이 되면 내가 가진 지분이 무엇에 대한 건지 달라질 수 있거든요. 일론 머스크 회사들을 지켜보는 사람이나 우주, 전기차 관련 주식에 관심 있는 사람한테도 중요할 수 있어요.",
+        "analogy": "두 개의 친구 무리가 한 팀으로 합친다는 소문이 도는 상황이에요. 다들 수군거리는데 단체사진은 아직 안 올라왔으니, 누가 리더가 될지, 누가 뭘 가져갈지 아무도 몰라요.",
+        "simpler": "큰 회사 두 곳이 하나로 합쳐질지도 몰라요. 사람들이 이야기는 하는데 아직 확정은 아니에요.",
+        "vibe_check": "unclear",
+        "scenarios": [
+          "만약 거래 조건이 확실하게 공개되며 합병이 확정되면, 투자자들이 자기가 뭘 갖게 되는지 계산하면서 테슬라 주가가 더 크게 움직일 수도 있어요.",
+          "만약 협상이 멈추거나 크리스마스 일정이 밀리면, 기대감이 식고 주가는 다시 평범한 사업 뉴스에 따라 움직일 수도 있어요."
+        ],
+        "tickers": [
+          "TSLA"
+        ],
+        "source_url": "https://www.cnbc.com/2026/12/03/tesla-spacex-merger-talk.html",
+        "buzz": 1
+      },
+      {
+        "title": "비트코인 $58K 아래로 ㅠㅠ 연준 금리 인상설 다시 등장",
+        "category": "crypto",
+        "what_happened": "코인데스크에 따르면 비트코인이 $58,000 아래로 떨어졌어요. 연준(미국 중앙은행)이 금리를 50 베이시스포인트(0.5%p, 즉 반 퍼센트포인트) 올릴 수 있다는 얘기가 다시 나왔기 때문이에요. 헤드라인에는 트럼프 미디어 대출의 여파도 언급되는데, 그 부분은 자세한 내용을 알 수 없어요.",
+        "who_it_affects": "일단 코인 보유자들이 직접 영향을 받아요. 금리가 오르면 예금이나 채권 같은 안전한 상품이 이자를 더 주니까, 비트코인 같은 위험 자산의 매력이 떨어질 수 있어요.",
+        "analogy": "학교 급식에서 평범하고 안전한 메뉴가 갑자기 엄청 맛있어졌다고 상상해 보세요. 그러면 맵고 실험적인 푸드트럭(비트코인) 앞에 줄 서는 사람은 줄어들겠죠.",
+        "simpler": "비트코인 가격이 내려갔어요. 돈을 빌리는 게 더 비싸질 수 있다는 말이 나오면서, 사람들이 위험한 걸 사는 데 덜 신나 하거든요.",
+        "vibe_check": "bearish",
+        "scenarios": [
+          "만약 연준이 정말 큰 폭으로 금리를 올리면, 코인 같은 위험 자산은 계속 눌릴 수도 있어요.",
+          "만약 금리 인상설이 잠잠해지면, 비트코인이 안정을 찾을 수도 있어요. 다만 지금은 어디까지나 얘기일 뿐 확정된 건 아니에요."
+        ],
+        "tickers": [
+          "BTC"
+        ],
+        "source_url": "https://www.coindesk.com/markets/2026/12/03/bitcoin-falls-under-usd58-000-as-50-basis-point-fed-hike-talk-resurfaces",
+        "buzz": 1
+      },
+      {
+        "title": "사이버 보안주 떡상, 코인주 떡락",
+        "category": "tech",
+        "what_happened": "AI가 발전하면서 생길 보안 위험을 투자자들이 걱정하자, 사이버 보안과 양자 컴퓨팅 관련 주식은 올랐고 코인 관련 주식은 크게 떨어졌어요. CNBC 인베스팅 클럽은 크라우드스트라이크와 팔로알토 같은 사이버 보안 기업들에게 'thesis-reaffirming'(기존 투자 논리가 다시 확인된) 날이었다고 표현했어요.",
+        "who_it_affects": "오늘의 승자는 크라우드스트라이크, 팔로알토 같은 사이버 보안 기업이고, 패자는 코인 관련 주식이에요. 더 똑똑해진 AI가 해킹을 쉽게 만들 수 있다는 두려움 때문에, 사람들이 막아주는 회사에 베팅했어요.",
+        "analogy": "자물쇠 따는 도구가 엄청 좋아졌다는 소식을 들은 상황이에요. 갑자기 다들 자물쇠 회사 제품을 사고 싶어지고, 문이 허술한 집은 불안해지죠.",
+        "simpler": "컴퓨터가 남의 것을 몰래 열고 들어가는 데 더 능숙해질까 봐 사람들이 걱정했어요. 그래서 지켜주는 회사에는 몰리고 코인에서는 도망갔어요.",
+        "vibe_check": "mixed",
+        "scenarios": [
+          "만약 AI 보안 공포가 계속 뉴스에 나오면, 사이버 보안주는 계속 주목받을 수도 있어요.",
+          "만약 두려움이 사라지면, 오늘의 큰 움직임이 일부 되돌려질 수도 있어요. 걱정 때문에 생긴 하루짜리 상승은 오래 못 가는 경우가 많거든요."
+        ],
+        "tickers": [
+          "CRWD",
+          "PANW"
+        ],
+        "source_url": "https://cointelegraph.com/news/crypto-stocks-plunge-cybersecurity-shares-rally-ai-security-fears?utm_source=rss_feed&utm_medium=rss&utm_campaign=rss_partner_inbound",
+        "buzz": 1
+      },
+      {
+        "title": "골드만삭스: 마이크론은 매수, 시게이트는 글쎄?",
+        "category": "companies",
+        "what_happened": "골드만삭스의 애널리스트(기업을 분석해서 의견을 내는 전문가)는 마이크론 주가가 억울하게 많이 떨어졌다고 보고, 이제 'buy'(매수) 의견을 냈어요. 시게이트에는 좀 더 조심스러운 입장이에요. 이건 한 명의 의견일 뿐, 보장은 아니에요.",
+        "who_it_affects": "마이크론과 시게이트 주주, 그리고 반도체 업종을 지켜보는 사람들이에요. 애널리스트의 투자의견 상향은 주가를 살짝 움직일 수 있지만 어디까지나 의견이고, 애널리스트도 틀릴 때가 있어요.",
+        "analogy": "음식 평론가가 어떤 식당이 억울하게 별점 테러를 당했으니 다시 가볼 만하다고 하면서, 옆집은 조심하라고 말하는 느낌이에요.",
+        "simpler": "큰 은행의 전문가가 어떤 반도체 회사 주식이 너무 싸졌으니 살 만하다고 생각해요. 다른 회사에는 그만큼 신나 하지 않아요.",
+        "vibe_check": "mixed",
+        "scenarios": [
+          "만약 다른 투자자들도 그 애널리스트 생각에 동의하면, 마이크론에 매수세가 좀 붙을 수도 있어요.",
+          "만약 시장이 이 의견을 무시하면, 별다른 변화가 없을 수도 있어요. 애널리스트 의견이 항상 주가를 움직이는 건 아니니까요."
+        ],
+        "tickers": [
+          "MU",
+          "STX"
+        ],
+        "source_url": "https://www.marketwatch.com/story/microns-stock-is-now-a-buy-and-more-of-goldman-sachss-new-calls-on-the-chip-sector-d31622b6?mod=mw_rss_topstories",
+        "buzz": 1
+      },
+      {
+        "title": "로즈뱅크 유전 결정, 내년으로 미뤄질 듯",
+        "category": "politics",
+        "what_happened": "BBC에 따르면 영국이 로즈뱅크 유전을 승인할지에 대한 결정은 내년으로 미뤄질 가능성이 커요. 노동당 의원들 사이에서도 의견이 크게 갈리고 있어요. 시장 입장에서는 비교적 작은 이슈이고, 참고할 가격 데이터도 없어요.",
+        "who_it_affects": "영국 북해에 이해관계가 있는 석유, 에너지 기업과 영국 에너지 정책을 지켜보는 사람들이에요. 결정이 미뤄지면 확실한 답을 더 기다려야 해요.",
+        "analogy": "단톡방에서 어디서 밥 먹을지 합의가 안 돼서 결정을 다음 주로 미루는 거랑 비슷해요. 다들 배고픈 채로 불안하게 기다리는 거죠.",
+        "simpler": "정부가 한 곳에서 기름을 파도 되는지 두고 다투고 있어요. 아마 지금 말고 나중에 정할 것 같아요.",
+        "vibe_check": "unclear",
+        "scenarios": [
+          "만약 결정이 내년으로 밀리면, 에너지 투자자들은 큰 변화 없이 계속 기다리게 될 수도 있어요.",
+          "만약 결국 승인되거나 거절되면, 영국 에너지 관련 주식이 반응할 수도 있어요. 다만 아직 모르는 세부 내용에 달려 있어요."
+        ],
+        "tickers": [],
+        "source_url": "https://www.bbc.co.uk/news/articles/ck7823xn27q9o?at_medium=RSS&at_campaign=rss",
+        "buzz": 1
+      }
+    ],
+    "economy": [
+      {
+        "name": "기준금리 (Fed interest rate)",
+        "latest": "3.88%",
+        "explain": "미국에서 돈 빌리는 기본 가격이라서 대출, 신용카드, 저축 금리에 영향을 줘요. 경제의 메인 온도조절기라고 보면 되는데, 높을수록 경제가 식고 최근엔 바뀐 게 없어요.",
+        "vibe_check": "mixed"
+      },
+      {
+        "name": "물가상승률 (Inflation, yearly price change)",
+        "latest": "3.72%",
+        "explain": "물가가 1년 전보다 약 3.72% 올라서 월급으로 살 수 있는 게 조금 줄었어요. 편의점 최애 과자는 비싸졌는데 봉지 크기는 그대로인 느낌이고, 3.35%에서 올라오는 중이에요.",
+        "vibe_check": "bearish"
+      },
+      {
+        "name": "실업률 (Unemployment rate)",
+        "latest": "4.10%",
+        "explain": "일하고 싶은 사람 100명 중 약 4.1명이 일자리를 못 구했다는 뜻이고, 4.2%에서 살짝 내려왔어요. 의자 뺏기 게임에서 거의 다 자리를 찾는 상황이라고 보면 돼요.",
+        "vibe_check": "bullish"
+      },
+      {
+        "name": "10년 만기 국채 수익률 (10-year Treasury yield)",
+        "latest": "5.07%",
+        "explain": "미국 정부가 10년 동안 돈을 빌릴 때 주는 이자로, 주택담보대출 같은 대출 금리 분위기를 정해요. 돈 빌리는 VIP 가격표 같은 거라서, 높으면 다른 것도 다 비싸지고 주식도 눌릴 수 있어요.",
+        "vibe_check": "bearish"
+      },
+      {
+        "name": "장단기 금리차 (Yield curve, 10yr minus 2yr)",
+        "latest": "0.22%",
+        "explain": "장기 금리와 단기 금리를 비교한 건데, 살짝 플러스라서 정상적인 모양이에요. 배달앱에서 오래 걸리는 예약 배송이 빠른 배송보다 조금 더 비싼 것처럼, 예상 가능한 구조예요.",
+        "vibe_check": "mixed"
+      },
+      {
+        "name": "경제성장률 (Economic growth, yearly GDP change)",
+        "latest": "2.29%",
+        "explain": "미국 경제가 1년 전보다 약 2.29% 더 많은 물건과 서비스를 만들어냈고, 성장세가 살짝 올라가는 중이에요. 반 평균 점수가 조금씩 오르는 느낌이라서 만점은 아니지만 탄탄하고 꾸준해요.",
+        "vibe_check": "bullish"
+      }
+    ],
+    "kr_stories": [
+      {
+        "title": "코스피 연승 행진, 반도체주 컴백!",
+        "category": "markets",
+        "what_happened": "코스피(한국 대표 주가지수, 쉽게 말해 한국 거래소의 큰 기업들 성적표예요)가 6거래일 연속 올랐어요. 12월 3일엔 3.17% 오른 5,518.27로 마감했는데, 약 한 달 만에 5,500선을 다시 넘은 거예요. 외국인 투자자들이 다시 사기 시작했고, 삼성전자랑 SK하이닉스도 각각 200,000원, 130만 원 근처까지 돌아왔어요. 12월 4일엔 7일째 상승을 이어가며 코스피가 5,600 돌파를 노렸고, 가격 데이터상 5,668.65를 기록했어요. 코스닥(작은 성장 기업들 중심의 지수)은 오전에 보합, 그러니까 거의 제자리였대요.",
+        "who_it_affects": "삼성전자, SK하이닉스 같은 반도체 기업이 이번 주인공이고, 코스피에서 비중도 엄청 커요. 한국 주식이나 코스피 지수 펀드를 가진 사람들도 바로 영향을 받아요. 외국인 투자자도 중요한데, 해외의 큰돈이 들어오면 주가가 힘을 받는 경우가 많거든요.",
+        "analogy": "코스피를 단톡방 분위기라고 생각해 보세요. 삼성이랑 SK하이닉스는 제일 말 많은 두 친구라서, 걔네가 신나면 방 전체가 들썩해요. 근데 7일 연속 달렸으면 다들 좀 지쳐서 한숨 돌릴 타이밍일 수도 있어요 ㅋㅋ",
+        "simpler": "한국의 큰 주식 점수판이 7일 연속 올랐어요. 컴퓨터 칩 만드는 큰 회사 두 곳이 인기를 되찾은 덕분이에요. 다른 나라 투자자들도 다시 사기 시작해서 가격이 더 올랐어요.",
+        "vibe_check": "bullish",
+        "scenarios": [
+          "만약 외국인이 계속 산다면, 반도체주랑 코스피가 이 높은 수준을 유지할 수도 있어요.",
+          "만약 외국인 매수가 느려지거나 오래 오른 뒤 차익 실현(올랐을 때 팔아서 이익 챙기기)에 나선다면, 가격이 좀 내려올 수도 있어요.",
+          "만약 미국 증시가 계속 왔다갔다 한다면(AI 관련 보안 우려로 밤사이 혼조로 마감했어요), 한국 기술주도 그 불안을 같이 느낄 수 있어요."
+        ],
+        "tickers": [
+          "005930",
+          "000660"
+        ],
+        "source_url": "https://www.segye.com/newsView/20261203518641",
+        "buzz": 1
+      },
+      {
+        "title": "내년엔 원화가 더 강해질까?",
+        "category": "economy",
+        "what_happened": "iM증권은 반도체 수출이 탄탄해서 원화 가치가 한동안 계속 오를 수 있다고 봤어요. 내년 환율(달러 하나 살 때 필요한 원화 값)은 달러당 1,200원대로 전망했고, 엔화는 100엔당 800원 아래로 떨어질 수 있다고 했어요. 다만 이건 한 회사의 예측일 뿐, 확정된 건 아니에요.",
+        "who_it_affects": "반도체 같은 수출 기업은 해외에서 달러로 돈을 버니까, 원화가 강해지면 원화로 바꿨을 때 받는 돈이 줄어들 수 있어요. 반대로 여행자, 해외 직구하는 사람, 수입 기업은 외국 물건이 싸지니까 이득이에요. 일본 여행 계획 있는 사람도 엔화 가격이 원화로 싸지는 걸 느낄 수 있어요.",
+        "analogy": "환율은 자판기 가격표 같아요. 오늘은 1달러가 1,343원인데 나중에 1,250원이 되면, 같은 동전으로 더 큰 과자를 뽑는 느낌이에요.",
+        "simpler": "내년엔 한국 돈의 힘이 미국 돈보다 더 세질 수도 있대요. 그러면 다른 나라 물건이 한국에서 더 싸지겠지만, 한 회사가 한 예측일 뿐이에요.",
+        "vibe_check": "mixed",
+        "scenarios": [
+          "만약 반도체 수출이 계속 강하다면, 원화가 더 강해져서 직구하는 사람과 여행자에게 좋을 수 있어요.",
+          "만약 반도체 수출이 식는다면, 원화 강세가 멈추면서 이 전망이 빗나갈 수도 있어요.",
+          "만약 원화가 확 강해진다면, 수출 기업이 원화로 버는 돈이 줄어서 실적에 부담이 될 수도 있어요."
+        ],
+        "tickers": [
+          "005930",
+          "000660"
+        ],
+        "source_url": "https://www.yna.co.kr/view/AKR20261204026000008",
+        "buzz": 1
+      },
+      {
+        "title": "2년 만에 최대 미국 은행 파산, 분위기 싸해졌다",
+        "category": "world",
+        "what_happened": "유나이티드 피델리티 은행이라는 미국 은행이 문을 닫았어요. 약 2년 만에 가장 큰 미국 은행 파산이에요. 하나증권은 원인을 아파트 대출 부실로 봤는데, 금리가 높게 유지되면서 빌린 사람들이 갚기 힘들어졌다는 뜻이에요. 기사에 더 자세한 내용은 없어서, 얼마나 번질지는 아직 몰라요.",
+        "who_it_affects": "부동산 대출이 많은 은행과 그 은행에 투자한 사람들이 제일 영향을 받아요. 한국 투자자들도 간접적으로 영향이 있을 수 있어요. 큰 은행 소식이 세계 시장의 불안감을 바꿀 수 있거든요. 그래도 은행 하나 망했다고 바로 위기가 되는 건 아니에요.",
+        "analogy": "단톡방에서 여러 친구한테 돈을 빌려준 친구가 있는데, 빌린 애들 여럿이 못 갚는 상황이에요. 그 친구는 현금이 바닥나고, 다른 애들도 누가 또 너무 많이 빌려줬나 눈치를 보기 시작해요.",
+        "simpler": "미국의 한 은행이 문을 닫았어요. 아파트 살 돈을 빌린 사람들이 많이 못 갚았기 때문이에요. 다른 은행들도 같은 문제가 있는지 사람들이 지켜보고 있어요.",
+        "vibe_check": "unclear",
+        "scenarios": [
+          "만약 이게 일회성 사건으로 끝난다면, 시장은 금방 털고 갈 수도 있어요.",
+          "만약 다른 은행들도 비슷한 부동산 대출 문제를 드러낸다면, 투자자들이 더 조심해지면서 주가가 흔들릴 수도 있어요.",
+          "만약 높은 금리가 계속된다면, 빌린 사람들이 계속 힘들어져서 이 위험이 계속 뉴스에 나올 수도 있어요."
+        ],
+        "tickers": [],
+        "source_url": "https://www.yna.co.kr/view/AKR20261204031600008",
+        "buzz": 1
+      }
+    ],
+    "kr_economy": [
+      {
+        "name": "USD/KRW exchange rate (won per $1)",
+        "latest": "1343.12 KRW",
+        "explain": "미국 1달러를 사려면 약 1,343원이 필요하다는 뜻이에요. 미국 사이트에서 직구하거나 해외여행 갈 때 중요한 숫자예요. 달러 가격표라고 생각하면 되고, 숫자가 낮을수록 달러가 싼 거예요. 이번 값은 직전 1342.41보다 아주 살짝 높고, 11월 23일 기준이라 최신 뉴스보다는 조금 뒤처진 데이터예요.",
+        "vibe_check": "mixed"
       }
     ]
   }
