@@ -236,6 +236,12 @@ def pick_top_news(articles, n=MAX_CANDIDATES):
     ]
 
 
+def parse_json(msg):
+    """Join the text blocks (skipping any thinking blocks) and parse the JSON inside."""
+    text = "".join(b.text for b in msg.content if getattr(b, "type", "") == "text")
+    return json.loads(text[text.index("{"): text.rindex("}") + 1])
+
+
 def analyze(news, quotes, economy, n=MAX_STORIES, focus=""):
     client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
     payload = {
@@ -252,9 +258,7 @@ def analyze(news, quotes, economy, n=MAX_STORIES, focus=""):
         system=STYLE_PROMPT + focus,
         messages=[{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
     )
-    text = msg.content[0].text.strip()
-    text = text.removeprefix("```json").removesuffix("```").strip()
-    return json.loads(text)
+    return parse_json(msg)
 
 
 def localize(result, lang_code):
@@ -274,9 +278,7 @@ def localize(result, lang_code):
         system=system,
         messages=[{"role": "user", "content": json.dumps(result, ensure_ascii=False)}],
     )
-    text = msg.content[0].text.strip()
-    text = text.removeprefix("```json").removesuffix("```").strip()
-    return json.loads(text)
+    return parse_json(msg)
 
 
 def save(by_lang):
