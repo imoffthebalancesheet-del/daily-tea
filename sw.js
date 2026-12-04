@@ -1,5 +1,5 @@
-// Network-first for data (always fresh when online), cache-first for the app shell.
-const SHELL = "daily-tea-v1";
+// Network-first for everything (so updates always show up), cache as an offline fallback.
+const SHELL = "daily-tea-v2";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png"];
 
 self.addEventListener("install", e => {
@@ -13,15 +13,11 @@ self.addEventListener("activate", e => {
 self.addEventListener("fetch", e => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
-  if (url.pathname.endsWith("latest.json")) {
-    e.respondWith(
-      fetch(e.request).then(r => {
-        const copy = r.clone();
-        caches.open(SHELL).then(c => c.put("latest.json", copy));
-        return r;
-      }).catch(() => caches.match("latest.json"))
-    );
-  } else {
-    e.respondWith(caches.match(e.request).then(r => r || fetch(e.request)));
-  }
+  e.respondWith(
+    fetch(e.request, { cache: "no-store" }).then(r => {
+      const copy = r.clone();
+      caches.open(SHELL).then(c => c.put(e.request, copy));
+      return r;
+    }).catch(() => caches.match(e.request).then(r => r || caches.match("index.html")))
+  );
 });
