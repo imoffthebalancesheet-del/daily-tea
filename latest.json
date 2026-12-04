@@ -1,0 +1,186 @@
+{
+  "day": "2026-12-04",
+  "en": {
+    "stories": [
+      {
+        "title": "Fed Says Rate Hikes Are Coming (Yes, Hikes)",
+        "what_happened": "Reuters reports the Fed plans to raise interest rates this month and again early next year. We only have the headline, not the full article, so the details (like how big the hikes are) aren't confirmed here. Interest rate = the price of borrowing money.",
+        "who_it_affects": "Pretty much everyone. Higher rates make loans, credit cards, and mortgages pricier. They can also pressure stocks, especially tech and other companies whose value is based on profits far in the future. The S&P 500 tracker SPY was basically flat today, so the market hasn't freaked out (yet).",
+        "analogy": "Imagine the Fed is the school's snack-lending kid who just raised the interest on borrowed snacks. Borrowing gets less tempting, so everyone spends more carefully.",
+        "simpler": "The group in charge of money in the country is going to make borrowing money cost more. That usually makes people and companies think twice before spending.",
+        "vibe_check": "bearish",
+        "scenarios": [
+          "If the hikes happen as reported, then maybe borrowing costs rise for people and businesses, and stocks that depend on future growth feel the squeeze.",
+          "If the Fed sounds softer than expected when it actually announces, then maybe markets relax and shrug it off."
+        ],
+        "tickers": [
+          "SPY"
+        ],
+        "source_url": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNNnhKS25mWWg1TEpHZXVWN2hkRDdaQk55R0hyM1Baa1hpVW1QZ2Rnak1TNVVOWk8zUGZYdzhGU1BoVWRKbFJ5SUg5WnpzUExSWlBDSVUxRlFoXzFMU2JzLVlTLTNSQ3VMbXhCb2hLU0VnVU1jX1JodU9QbkVFMmhnOGFQMjFidzZ1ZklDX2lhN1MyVVpSQU1lLURSMW5RRzM0QTlvNA?oc=5"
+      },
+      {
+        "title": "Big Tech Is Having a Rough Day",
+        "what_happened": "Reuters says tech stocks lagged as traders weigh the AI trade (betting on companies tied to AI) and where the Fed is headed. Looking at the prices, Meta fell the most (about -2.9%), followed by Microsoft (about -2%), Amazon, Apple and Nvidia. Google was basically flat. Only the headline is available, so the exact reasons are a bit fuzzy.",
+        "who_it_affects": "Big tech companies and anyone holding them, which includes most index funds. When tech wobbles, the whole market can feel it because these companies are huge.",
+        "analogy": "Think of tech as the popular kids' table at lunch. When they all get nervous at once, the whole cafeteria notices.",
+        "simpler": "Some of the biggest tech companies saw their stock prices drop today. People are not sure if the AI hype will pay off and are worried about what the Fed will do.",
+        "vibe_check": "bearish",
+        "scenarios": [
+          "If the Fed keeps sounding hawkish (focused on higher rates), then maybe tech keeps lagging.",
+          "If AI companies show strong earnings or orders, then maybe the AI trade regains its confidence."
+        ],
+        "tickers": [
+          "MSFT",
+          "META",
+          "AAPL",
+          "AMZN",
+          "NVDA",
+          "GOOGL"
+        ],
+        "source_url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPbHdBNXBMNnlvcl9RYTJlQVpnZ3c5QjVDb3dySU9Jb0tUNU1HbnlFbmRmTDRtcnZsdzRUU200Uzl3c0FvRVgyUUNTdlFYMEpCUnpKZGk1TkR3UVF6VHRDOU9tcFhCNEM5QkYzU1NneVYtVUNhcV92RGV5WERTQy1WYmxsNA?oc=5"
+      },
+      {
+        "title": "Tesla x SpaceX: Merger Rumor vs. Reality Check",
+        "what_happened": "CNBC sources say Tesla and SpaceX are in \"heated negotiations\" and aiming to complete a merger by Christmas. But at Tesla's shareholder meeting, Chair Robyn Denholm said the company hasn't reached a merger agreement with SpaceX. Those two things can both be true: talks can be happening without a final deal.",
+        "who_it_affects": "Tesla shareholders most directly, since a merger could change what they own. TSLA barely moved today (about +0.04%), so investors seem to be waiting for something solid.",
+        "analogy": "It's like two friend groups rumored to merge their lunch tables. People are whispering, one group leader says nothing is signed, and nobody has actually moved their trays yet.",
+        "simpler": "Two big companies might join together, and people say they are talking about it a lot. But one of the bosses said nothing is final yet.",
+        "vibe_check": "unclear",
+        "scenarios": [
+          "If a deal is announced, then maybe Tesla's stock swings a lot as investors work out the terms.",
+          "If talks stall or fall apart, then maybe the rumor excitement fades and the stock settles back."
+        ],
+        "tickers": [
+          "TSLA"
+        ],
+        "source_url": "https://www.cnbc.com/2026/12/03/tesla-spacex-merger-talk.html"
+      },
+      {
+        "title": "Oil Slips $2 as Supply Piles Up and Tankers Get Attacked",
+        "what_happened": "Reuters says oil settled $2 per barrel lower as the market weighs growing supply and attacks on tankers in the Gulf. So there are two forces pulling in opposite directions: more oil available (pushes prices down) and shipping danger (can push prices up). Today, supply won out. Only the headline is available here.",
+        "who_it_affects": "Airlines, shipping companies, and drivers (cheaper oil usually helps them) versus oil producers (it hurts their income). Oil prices also feed into inflation, which matters for the Fed.",
+        "analogy": "It's like a pizza sale: if the cafeteria has a mountain of extra pizza, prices drop. But if someone keeps blocking the delivery truck, people worry about running out.",
+        "simpler": "There is a lot of oil around, so the price went down a bit today. But there is also danger on the ships that carry oil, which could change things.",
+        "vibe_check": "mixed",
+        "scenarios": [
+          "If supply keeps growing and the attacks don't disrupt shipping, then maybe oil keeps drifting lower.",
+          "If tanker attacks get worse, then maybe oil jumps back up because of fears about delivery."
+        ],
+        "tickers": [],
+        "source_url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNUTNfYW40dGhPUWJtbjlEck5kUWRoQUFZMDFpVEFKM0oyYV9fS25DczdwUnNiNGFWeXNYX1NKelMxUWxLOVVLQ2RueHZyYWtIWVcybjNxeVA1amJxUjFudk1iQ1dlTEtUaEl0Q1VEOEYxVUtSaFgxcUc2NEpyS0F3eTMxR3gxYnRRanVYVER1VHpyeWxENHF1ZTF1UlhkckRFdkp1UXlOQnVVVHFYTGRoVmM3bFFvSzQx?oc=5"
+      },
+      {
+        "title": "Cyber Stocks Pop on New AI Fears",
+        "what_happened": "CNBC's Investing Club says cybersecurity stocks soared on new AI fears, calling it a \"thesis-reaffirming\" day (meaning it backed up what they already believed). Another CNBC note says cybersecurity concerns are crushing bitcoin and hurting the broader stock market. Keep in mind this is commentary from an investing club, so it's one opinion and not a guarantee.",
+        "who_it_affects": "Cybersecurity companies like CrowdStrike and Palo Alto benefit when people get scared about hacks. Bitcoin holders and the wider market took the hit.",
+        "analogy": "When everyone hears about break-ins in the neighborhood, the home alarm company gets super busy.",
+        "simpler": "People are worried about computer attacks made worse by AI. Companies that protect computers are doing well, while other things like bitcoin are doing worse.",
+        "vibe_check": "mixed",
+        "scenarios": [
+          "If AI-powered threats keep making headlines, then maybe demand and enthusiasm for cyber stocks stay strong.",
+          "If the fears calm down, then maybe the cyber stock jump fades, since fear-driven rallies can cool off fast."
+        ],
+        "tickers": [
+          "CRWD",
+          "PANW"
+        ],
+        "source_url": "https://www.cnbc.com/investingclub/2026/12/03/cyber-stocks-soar-on-new-ai-fears-how-we-view-crowdstrike-palo-alto.html"
+      }
+    ],
+    "economy": [
+      {
+        "name": "Fed interest rate",
+        "latest": "3.88%",
+        "explain": "This is the base price of borrowing money in the country, and it hasn't changed from last time. Think of it as the cover charge to get into the club: it affects what you pay on loans and what banks pay you on savings.",
+        "vibe_check": "unclear"
+      },
+      {
+        "name": "Inflation (yearly price change)",
+        "latest": "3.72%",
+        "explain": "Prices are rising faster than before (it was 3.35%), so your money buys a bit less than it used to. It's like your favorite snack getting pricier while your allowance stays the same.",
+        "vibe_check": "bearish"
+      },
+      {
+        "name": "Unemployment rate",
+        "latest": "4.10%",
+        "explain": "A little fewer people are out of work than before (it was 4.20%), which is good news for job seekers. It's like more kids getting picked for the team.",
+        "vibe_check": "bullish"
+      },
+      {
+        "name": "10-year Treasury yield",
+        "latest": "5.07%",
+        "explain": "This is what the government pays to borrow money for 10 years, and it affects mortgage and loan rates too. It's like a super safe savings deal: when it pays more, riskier things like stocks have to look more attractive to compete.",
+        "vibe_check": "bearish"
+      },
+      {
+        "name": "Yield curve (10yr minus 2yr)",
+        "latest": "0.22%",
+        "explain": "This is the gap between long-term and short-term government borrowing rates, and it's slightly positive. Think of it like a normal line at lunch: waiting longer usually pays more, and when that flips, people get nervous about the economy.",
+        "vibe_check": "mixed"
+      },
+      {
+        "name": "Economic growth (yearly GDP change)",
+        "latest": "2.29%",
+        "explain": "The economy is growing a little faster than before (it was 2.19%), which usually means more jobs and business activity. It's like a class average creeping up a bit, which is nice but not a huge leap.",
+        "vibe_check": "bullish"
+      }
+    ],
+    "kr_stories": [
+      {
+        "title": "KOSPI Is Back Above 5,500 and Chip Stocks Are Leading the Comeback",
+        "what_happened": "KOSPI (South Korea's main stock index, basically a scoreboard for the biggest companies on the Korean exchange) closed at 5518.27 on Dec 3, up 3.17%. That was its 6th straight winning day and its first time near 5,500 in about a month. Foreign investors started buying again, and Samsung Electronics and SK Hynix both climbed back to 200,000 won and 1,300,000 won per share. Headlines say both stocks were up again early on Dec 4, for 7 straight days of gains. The watchlist now shows KOSPI at 5597.45 (+4.65%) and KOSDAQ, the smaller-company index, at 749.5 (+2.36%).",
+        "who_it_affects": "Mostly chipmakers like Samsung Electronics and SK Hynix, since they're huge parts of KOSPI and moved first. It also affects anyone with a Korea index fund, because those two stocks carry a lot of weight in the index. Foreign investors are a big deal here because when they buy, prices tend to get a boost.",
+        "analogy": "KOSPI is like the class average, and Samsung and SK Hynix are the two students with the heaviest grades. When they ace a test, the whole average jumps, even if the other students had a normal day.",
+        "simpler": "Korea's biggest stock scoreboard went up for several days in a row. Two giant chip companies helped it climb the most.",
+        "vibe_check": "bullish",
+        "scenarios": [
+          "If foreign investors keep buying, then maybe the rally keeps going and chip stocks hold their recent gains.",
+          "If foreign investors turn into sellers again, then maybe prices slip back, because this streak leans on a few giant stocks.",
+          "A winning streak doesn't mean the next day is a winner. Streaks end all the time and nobody can call the exact day."
+        ],
+        "tickers": [
+          "005930",
+          "000660"
+        ],
+        "source_url": "https://www.segye.com/newsView/20261203518641"
+      },
+      {
+        "title": "The Won Is Getting Stronger and Japan's Yen Is Not",
+        "what_happened": "Korean exporters have been selling lots of the dollars they earn (swapping them for won), which helped the won's real value recover in the second half of the year. Meanwhile the Japanese yen kept getting weaker. As a result, the gap between Korea's and Japan's 'real effective exchange rate' hit the biggest level since records began. That's a measure of a currency's strength after adjusting for prices and trade partners. Korea's figure for October was 95.05 (2020 = 100), the highest in about 2 years and 1 month. Separately, iM Securities forecasts the dollar could fall to the 1,200 won range next year and the yen could drop below 800 won per 100 yen.",
+        "who_it_affects": "Exporters like chipmakers, because a stronger won means their dollar earnings convert into fewer won. Travelers and online shoppers, because a stronger won makes foreign trips and imports cheaper. Anyone Korean planning a trip to Japan, since the yen is cheap right now.",
+        "analogy": "Think of currencies like school lunch tokens. If your token suddenly buys more pizza than your friend's token does, you're feeling rich in the cafeteria, but the pizza shop owner who gets paid in your tokens isn't thrilled.",
+        "simpler": "Korea's money can buy more foreign stuff now, while Japan's money can buy less. That's good for shopping abroad and a little annoying for companies that sell things overseas.",
+        "vibe_check": "mixed",
+        "scenarios": [
+          "If the won keeps getting stronger like iM Securities expects, then maybe imports and trips abroad get cheaper while exporters see slimmer profits when they convert dollars to won.",
+          "If exporters slow their dollar-selling, then maybe the won's strength fades. The iM forecast is just one firm's opinion, not a sure thing."
+        ],
+        "tickers": [],
+        "source_url": "https://www.segye.com/newsView/20261203516885"
+      },
+      {
+        "title": "Trump Pushes the Fed to Cut Rates, and Korea Is Watching",
+        "what_happened": "On Dec 3 (US time), US President Donald Trump spoke by phone with Fed Chair Kevin Warsh. The Fed is America's central bank, the group that sets the main interest rate (the price of borrowing money). Per the headline, Trump said the Fed should cut rates instead of worrying about 'inflation yips', his phrase for being too jumpy about rising prices. The article summary is short, so we don't know what Warsh said back or whether anything will change.",
+        "who_it_affects": "Pretty much every market, including Korea's. Lower US rates can push money toward riskier assets like stocks and can weaken the dollar, which matters for foreign investors deciding whether to buy Korean shares. It also affects the won and the stock prices of growth-focused companies like tech.",
+        "analogy": "The Fed is like the school's thermostat manager. Trump is the loud student yelling 'turn the heat up!' while the manager decides based on the actual temperature (prices), not on who's loudest.",
+        "simpler": "The US president told the people who control how expensive borrowing money is that he wants it cheaper. They get to decide, not him.",
+        "vibe_check": "unclear",
+        "scenarios": [
+          "If the Fed actually cuts rates, then maybe borrowing gets cheaper and foreign money flows into stocks like Korea's, though it could also reignite price worries.",
+          "If the Fed ignores the pressure, then maybe markets stay choppy as investors wonder about the Fed's independence and the rate path.",
+          "Talk isn't action. A phone call and a public opinion don't change rates by themselves."
+        ],
+        "tickers": [],
+        "source_url": "https://www.yna.co.kr/view/AKR20261204009800071"
+      }
+    ],
+    "kr_economy": [
+      {
+        "name": "USD/KRW exchange rate (won per $1)",
+        "latest": "1343.12 KRW",
+        "explain": "This says one US dollar costs about 1,343 won, so a higher number means the won is weaker. It's like a snack that costs a bit more of your allowance, which matters if you're buying foreign stuff or traveling abroad. This reading is from Nov 23 and barely moved from the previous 1342.41 KRW, so it may not reflect the won's recent strength.",
+        "vibe_check": "unclear"
+      }
+    ]
+  }
+}
