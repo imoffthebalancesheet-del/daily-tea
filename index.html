@@ -20,6 +20,11 @@ body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:sys
 header{padding:16px 20px 8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
 #langs{display:flex;background:var(--card);border-radius:99px;padding:3px}
 #langs button{border:0;background:none;color:var(--muted);font:inherit;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:99px;cursor:pointer}
+#cats{display:flex;gap:6px;overflow-x:auto;padding:2px 20px 8px;scrollbar-width:none}
+#cats button{flex:0 0 auto;border:1px solid var(--muted);background:none;color:var(--muted);font:inherit;font-size:.78rem;padding:4px 11px;border-radius:99px;cursor:pointer}
+#cats button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.buzz{margin-left:8px;font-size:.75rem;font-weight:700;color:var(--accent)}
+#note{margin:0 20px 6px;font-size:.8rem;color:var(--muted)}
 #mkts{display:flex;gap:8px;padding:0 20px 4px}
 #mkts button{border:0;background:var(--card);color:var(--muted);font:inherit;font-size:.85rem;font-weight:700;padding:7px 14px;border-radius:99px;cursor:pointer}
 #mkts button.on{background:var(--text);color:var(--bg)}
@@ -48,6 +53,8 @@ footer{padding:4px 20px 10px;text-align:center;font-size:.7rem;color:var(--muted
 <body>
 <header><div><h1>Daily <span>Tea</span> ☕</h1><div id="date"></div></div><div id="langs"><button data-l="en">EN</button><button data-l="ko">한국어</button></div></header>
 <div id="mkts"><button data-m="gl"></button><button data-m="kr"></button></div>
+<div id="cats"></div>
+<div id="note" hidden></div>
 <main id="feed"></main>
 <div id="dots"></div>
 <footer id="foot"></footer>
@@ -55,11 +62,11 @@ footer{padding:4px 20px 10px;text-align:center;font-size:.7rem;color:var(--muted
 const I18N = {
   en:{disc:'Not financial advice. Scenarios are "what ifs," not guarantees. Always do your own research.',
       what:"What happened",who:"Who it affects",like:"Think of it like...",ifs:"What ifs",simple:"Even simpler 🧸",
-      btn:"Explain it even simpler 🧸",hide:"Hide",src:"Read the source",econ:"Economy check 📊",gl:"🌎 Global",kr:"🇰🇷 Korea",nodata:"No stories for this section yet. Check back after the next daily update!",
+      btn:"Explain it even simpler 🧸",hide:"Hide",src:"Read the source",econ:"Economy check 📊",buzz:"🔥 {n} outlets covered this",fallback:"Korean version isn't ready yet, showing English.",cats:{all:"All",markets:"Markets",economy:"Economy",tech:"Tech",politics:"Politics",crypto:"Crypto",commodities:"Commodities",companies:"Companies",world:"World"},gl:"🌎 Global",kr:"🇰🇷 Korea",nodata:"No stories for this section yet. Check back after the next daily update!",
       vibes:{bullish:"bullish",bearish:"bearish",mixed:"mixed",unclear:"unclear"}},
   ko:{disc:"투자 조언이 아니에요. 시나리오는 '만약에'일 뿐 보장이 아니에요. 투자는 꼭 직접 확인하고 결정하세요.",
       what:"무슨 일이야?",who:"누구한테 영향?",like:"쉽게 말하면...",ifs:"만약에?",simple:"더 쉽게 🧸",
-      btn:"더 쉽게 설명해줘 🧸",hide:"접기",src:"원문 보기",econ:"경제 체크 📊",gl:"🌎 글로벌",kr:"🇰🇷 한국",nodata:"아직 이 섹션 소식이 없어요. 다음 업데이트 때 다시 확인해 주세요!",
+      btn:"더 쉽게 설명해줘 🧸",hide:"접기",src:"원문 보기",econ:"경제 체크 📊",buzz:"🔥 {n}개 매체가 다뤘어요",fallback:"한국어 버전이 아직 준비되지 않아 영어로 보여드려요.",cats:{all:"전체",markets:"증시",economy:"경제",tech:"테크",politics:"정치",crypto:"크립토",commodities:"원자재",companies:"기업",world:"세계"},gl:"🌎 글로벌",kr:"🇰🇷 한국",nodata:"아직 이 섹션 소식이 없어요. 다음 업데이트 때 다시 확인해 주세요!",
       vibes:{bullish:"상승 기대",bearish:"하락 우려",mixed:"반반",unclear:"애매"}}
 };
 
@@ -75,7 +82,11 @@ SAMPLE.en.kr_economy=[{name:"USD/KRW exchange rate (won per $1)",latest:"1380.00
 SAMPLE.ko.kr_stories=[{title:"원화 약세인데 코스피는 담담",what_happened:"원화가 달러 대비 약해졌지만 반도체주가 버텨주면서 코스피는 거의 안 움직였어요.",who_it_affects:"삼성전자, SK하이닉스 같은 수출 기업과 달러로 물건을 사는 모든 사람이요.",analogy:"용돈은 줄었는데 카페 가격은 그대로인 느낌이에요. 근데 달러로 돈 버는 수출 기업은 오히려 이득이에요.",simpler:"우리 돈 가치가 살짝 떨어졌는데, 해외에 파는 회사한테는 오히려 좋은 일이에요.",vibe_check:"mixed",scenarios:["원화 약세가 이어지면 수출 기업 이익이 더 커질 수 있어요.","너무 많이 떨어지면 수입 물가가 오를 수 있어요."],tickers:["005930"],source_url:""}];
 SAMPLE.ko.kr_economy=[{name:"원/달러 환율",latest:"1380.00 KRW",explain:"1달러 사려면 약 1,380원이 필요해요. 숫자가 클수록 원화가 약하다는 뜻이에요.",vibe_check:"mixed"}];
 
-let DATA = null, LANG = "en", MKT = "gl";
+SAMPLE.en.stories[0].category="tech"; SAMPLE.en.stories[0].buzz=4;
+SAMPLE.ko.stories[0].category="tech"; SAMPLE.ko.stories[0].buzz=4;
+SAMPLE.en.economy[0].category="economy";
+
+let DATA = null, LANG = "en", MKT = "gl", CAT = "all";
 const $ = id => document.getElementById(id);
 function el(tag, cls, text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
 
@@ -94,7 +105,21 @@ function render(){
   const c0 = DATA[LANG] || DATA.en || {stories:DATA.stories||[], economy:DATA.economy||[]};
   document.querySelectorAll("#mkts button").forEach(b=>{b.textContent=t[b.dataset.m]; b.classList.toggle("on",b.dataset.m===MKT);});
   const pk = MKT==="kr" ? "kr_" : "";
-  const stories = c0[pk+"stories"]||[], econ = c0[pk+"economy"]||[];
+  const allStories = c0[pk+"stories"]||[];
+  $("note").hidden = !(LANG!=="en" && !DATA[LANG]);
+  $("note").textContent = t.fallback;
+  const present = [...new Set(allStories.map(s=>s.category).filter(c=>t.cats[c]))];
+  if(CAT!=="all" && !present.includes(CAT) && CAT!=="economy") CAT = "all";
+  const catBox = $("cats"); catBox.replaceChildren();
+  if(present.length>1){
+    ["all",...present].forEach(k=>{
+      const b = el("button",k===CAT?"on":"",t.cats[k]);
+      b.onclick = ()=>{CAT=k; render();};
+      catBox.append(b);
+    });
+  }
+  const stories = CAT==="all" ? allStories : allStories.filter(s=>s.category===CAT);
+  const econ = (CAT==="all"||CAT==="economy") ? (c0[pk+"economy"]||[]) : [];
   const feed = $("feed"), dots = $("dots");
   feed.replaceChildren(); dots.replaceChildren(); feed.scrollLeft = 0;
   const vibeOf = v => ["bullish","bearish","mixed","unclear"].includes(v) ? v : "unclear";
@@ -103,6 +128,7 @@ function render(){
   stories.forEach(s=>{
     const c = el("article","card"), v = vibeOf(s.vibe_check);
     c.append(el("span","vibe "+v, t.vibes[v]));
+    if((s.buzz||1)>=2) c.append(el("span","buzz",t.buzz.replace("{n}",s.buzz)));
     c.append(el("h2",null,s.title));
     [[t.what,s.what_happened],[t.who,s.who_it_affects],[t.like,s.analogy]].forEach(([l,x])=>{
       if(!x) return; c.append(el("div","label",l)); c.append(el("p",null,x));
@@ -152,7 +178,7 @@ document.querySelectorAll("#langs button").forEach(b=>b.onclick=()=>{
   render();
 });
 
-document.querySelectorAll("#mkts button").forEach(b=>b.onclick=()=>{MKT=b.dataset.m; render();});
+document.querySelectorAll("#mkts button").forEach(b=>b.onclick=()=>{MKT=b.dataset.m; CAT="all"; render();});
 try{ if("serviceWorker" in navigator && location.protocol.startsWith("http")) navigator.serviceWorker.register("sw.js").catch(()=>{}); }catch(e){}
 
 LANG = pickLang();

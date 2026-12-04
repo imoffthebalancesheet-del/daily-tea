@@ -11,7 +11,9 @@ Run:
 import json
 import os
 import sqlite3
+import re
 import time
+from email.utils import parsedate_to_datetime
 import xml.etree.ElementTree as ET
 from datetime import date
 
@@ -21,8 +23,20 @@ import anthropic
 FINNHUB_KEY = os.environ["FINNHUB_API_KEY"]
 FRED_KEY = os.environ.get("FRED_API_KEY")  # optional: economy section is skipped without it
 MODEL = "claude-sonnet-5-5"
-MAX_STORIES = 5
-MAX_CANDIDATES = 20  # how many pre-scored articles Claude picks from
+MAX_STORIES = 5      # stories per batch
+BATCHES = 3          # 3 batches x 5 = 15 stories a day (each batch = 1 AI call + 1 Korean call)
+MAX_CANDIDATES = BATCHES * 15  # pre-scored articles; each batch picks its best 5 from its slice
+
+FINNHUB_CATEGORIES = ["general", "forex", "crypto", "merger"]
+GLOBAL_FEEDS = [  # extra outlets. Listed in public RSS directories; any that fail are skipped.
+    "http://feeds.bbci.co.uk/news/business/rss.xml",
+    "https://www.theguardian.com/business/economics/rss",
+    "https://www.theguardian.com/politics/rss",
+    "https://www.cnbc.com/id/20910258/device/rss/rss.html",
+    "https://feeds.content.dowjones.io/public/rss/mw_topstories",
+    "https://www.investing.com/rss/news_25.rss",
+    "https://www.federalreserve.gov/feeds/press_all.xml",
+]
 
 # Languages to publish. English is generated first; others are localized from it.
 # To add one later, add an entry here (and its UI strings in index.html).
@@ -93,6 +107,7 @@ like a best friend spilling tea. Rules:
 Return ONLY valid JSON (no markdown fences) in this shape:
 {"stories": [{
   "title": "catchy short title",
+  "category": "markets | economy | tech | politics | crypto | commodities | companies | world",
   "what_happened": "2-3 sentences",
   "who_it_affects": "companies/sectors and why",
   "analogy": "one simple analogy",
@@ -111,14 +126,43 @@ Return ONLY valid JSON (no markdown fences) in this shape:
 If no economy_data is provided, return "economy": []. Never change the numbers."""
 
 
-def get_general_news():
-    r = requests.get(
-        "https://finnhub.io/api/v1/news",
-        params={"category": "general", "token": FINNHUB_KEY},
-        timeout=20,
-    )
+def parse_rss(url, limit=25):
+    """Read one RSS feed into Finnhub-style article dicts."""
+    r = requests.get(url, timeout=20, headers={"User-Agent": "Mozilla/5.0"})
     r.raise_for_status()
-    return r.json()
+    out = []
+    for it in list(ET.fromstring(r.content).iter("item"))[:limit]:
+        title = (it.findtext("title") or "").strip()
+        if not title:
+            continue
+        try:
+            ts = parsedate_to_datetime(it.findtext("pubDate")).timestamp()
+        except Exception:
+            ts = time.time() - 6 * 3600  # unknown date: assume a few hours old
+        desc = re.sub(r"<[^>]+>", "", it.findtext("description") or "").strip()[:400]
+        out.append({"headline": title, "summary": desc, "source": url.split("/")[2],
+                    "url": (it.findtext("link") or "").strip(), "datetime": ts, "related": ""})
+    return out
+
+
+def get_all_news():
+    """Finnhub (general, forex, crypto, merger) + extra RSS outlets, merged."""
+    articles = []
+    for cat in FINNHUB_CATEGORIES:
+        try:
+            r = requests.get("https://finnhub.io/api/v1/news",
+                             params={"category": cat, "token": FINNHUB_KEY}, timeout=20)
+            r.raise_for_status()
+            articles += r.json()
+        except Exception as e:
+            print(f"Finnhub {cat} failed: {e}")
+    for url in GLOBAL_FEEDS:
+        try:
+            articles += parse_rss(url)
+        except Exception as e:
+            print(f"Feed failed {url}: {e}")
+    print(f"Fetched {len(articles)} raw articles")
+    return articles
 
 
 def get_economy(series=None):
@@ -216,23 +260,35 @@ def score_article(a):
     return score
 
 
+def _words(headline):
+    return set(re.findall(r"[a-z0-9]{3,}", headline.lower()))
+
+
 def pick_top_news(articles, n=MAX_CANDIDATES):
-    """Dedupe, score, and return the n best candidates (Claude makes the final cut)."""
-    seen, unique = set(), []
+    """Cluster near-duplicate headlines, count how many outlets covered each ("buzz"),
+    then rank by keywords + watchlist + freshness + buzz."""
+    clusters = []
     for a in articles:
-        key = a.get("headline", "").strip().lower()
-        if key and key not in seen:
-            seen.add(key)
-            unique.append(a)
-    unique.sort(key=score_article, reverse=True)
+        h = a.get("headline", "").strip()
+        if not h:
+            continue
+        w = _words(h)
+        for c in clusters:
+            if w and c["w"] and len(w & c["w"]) / len(w | c["w"]) >= 0.6:
+                c["sources"].add(a.get("source", ""))
+                if a.get("datetime", 0) > c["a"].get("datetime", 0):
+                    c["a"] = a
+                break
+        else:
+            clusters.append({"a": a, "w": w, "sources": {a.get("source", "")}})
+    for c in clusters:
+        c["buzz"] = len(c["sources"])
+        c["score"] = score_article(c["a"]) + 2 * (c["buzz"] - 1)
+    clusters.sort(key=lambda c: c["score"], reverse=True)
     return [
-        {
-            "headline": a["headline"],
-            "summary": a.get("summary", ""),
-            "source": a.get("source", ""),
-            "url": a.get("url", ""),
-        }
-        for a in unique[:n]
+        {"headline": c["a"]["headline"], "summary": c["a"].get("summary", ""),
+         "source": c["a"].get("source", ""), "url": c["a"].get("url", ""), "buzz": c["buzz"]}
+        for c in clusters[:n]
     ]
 
 
@@ -254,14 +310,27 @@ def analyze(news, quotes, economy, n=MAX_STORIES, focus=""):
     }
     msg = client.messages.create(
         model=MODEL,
-        max_tokens=6000,
+        max_tokens=12000,
         system=STYLE_PROMPT + focus,
         messages=[{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
     )
-    return parse_json(msg)
+    result = parse_json(msg)
+    buzz = {x["url"]: x.get("buzz", 1) for x in news if x.get("url")}
+    for st in result.get("stories", []):
+        st["buzz"] = buzz.get(st.get("source_url"), 1)
+    return result
 
 
-def localize(result, lang_code):
+def localize(result, lang_code, tries=2):
+    for i in range(tries):
+        try:
+            return _localize(result, lang_code)
+        except Exception as e:
+            print(f"Localize {lang_code} attempt {i + 1} failed: {e}")
+    raise RuntimeError(f"Localize {lang_code} failed")
+
+
+def _localize(result, lang_code):
     """Rewrite the finished English result in another language (same stories, same order)."""
     lang = LANGUAGES[lang_code]
     client = anthropic.Anthropic()
@@ -269,12 +338,12 @@ def localize(result, lang_code):
         STYLE_PROMPT
         + f"\n\nYou will receive finished stories in English. Rewrite every human-readable "
         f"text field in {lang['name']}. {lang['flavor']} Keep the SAME number of stories in "
-        "the SAME order. Keep JSON keys, vibe_check values (bullish/bearish/mixed/unclear), "
+        "the SAME order. Keep JSON keys, vibe_check and category values (keep them in English), buzz, "
         "tickers, numbers, and source_url exactly as given. Return ONLY the JSON."
     )
     msg = client.messages.create(
         model=MODEL,
-        max_tokens=6000,
+        max_tokens=12000,
         system=system,
         messages=[{"role": "user", "content": json.dumps(result, ensure_ascii=False)}],
     )
@@ -303,10 +372,30 @@ def save(by_lang):
 
 
 def main():
-    news = pick_top_news(get_general_news())
+    candidates = pick_top_news(get_all_news())
     quotes = [get_quote(t) for t in WATCHLIST]
-    english = analyze(news, quotes, get_economy())
-    english.setdefault("economy", [])
+    economy = get_economy()
+    per = max(1, len(candidates) // BATCHES)
+
+    batches = []  # English results, one per batch
+    for i in range(BATCHES):
+        chunk = candidates[i * per:(i + 1) * per]
+        if not chunk:
+            break
+        try:
+            r = analyze(chunk, quotes, economy if i == 0 else [])
+            r.setdefault("economy", [])
+            batches.append(r)
+        except Exception as e:
+            print(f"Batch {i + 1} failed: {e}")
+    if not batches:
+        raise SystemExit("No stories generated")
+
+    def merge(parts):
+        return {"stories": [s for p in parts for s in p.get("stories", [])],
+                "economy": parts[0].get("economy", [])}
+
+    english = merge(batches)
 
     kr = None  # Korea section is optional; failures never block the global feed
     try:
@@ -325,11 +414,11 @@ def main():
     by_lang = {"en": with_kr(english, kr)}
     for code in LANGUAGES:
         try:
-            loc = localize({"stories": english["stories"], "economy": english["economy"]}, code)
+            loc = merge([localize(b, code) for b in batches])
             loc_kr = localize({"stories": kr["stories"], "economy": kr.get("economy", [])}, code) if kr else None
             by_lang[code] = with_kr(loc, loc_kr)
         except Exception as e:  # a failed translation shouldn't block English
-            print(f"Localize {code} failed: {e}")
+            print(f"LOCALIZE {code} FAILED, site will show English: {e}")
     save(by_lang)
     print(f"Saved {len(english['stories'])} stories in {list(by_lang)}; Korea section: {bool(kr)}")
 
