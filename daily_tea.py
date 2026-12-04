@@ -298,8 +298,30 @@ def parse_json(msg):
     return json.loads(text[text.index("{"): text.rindex("}") + 1])
 
 
+def ask_json(system, payload, max_tokens=8000, tries=3):
+    """Call Claude and parse JSON. Retries (waiting out rate limits) and prints the real error."""
+    client = anthropic.Anthropic()
+    last = None
+    for i in range(tries):
+        try:
+            msg = client.messages.create(
+                model=MODEL, max_tokens=max_tokens, system=system,
+                messages=[{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
+            )
+            if getattr(msg, "stop_reason", "") == "max_tokens":
+                print("WARNING: reply was cut off (max_tokens), JSON may be incomplete")
+            return parse_json(msg)
+        except Exception as e:
+            last = e
+            m = str(e).lower()
+            wait = 65 if ("429" in m or "rate" in m or "overloaded" in m or "529" in m) else 3
+            print(f"Claude call attempt {i + 1} failed ({type(e).__name__}): {str(e)[:300]}")
+            if i < tries - 1:
+                time.sleep(wait)
+    raise last
+
+
 def analyze(news, quotes, economy, n=MAX_STORIES, focus=""):
-    client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
     payload = {
         "today": str(date.today()),
         "task": f"Pick the {n} stories most likely to move markets for "
@@ -308,46 +330,25 @@ def analyze(news, quotes, economy, n=MAX_STORIES, focus=""):
         "watchlist_prices": quotes,
         "economy_data": economy,
     }
-    msg = client.messages.create(
-        model=MODEL,
-        max_tokens=12000,
-        system=STYLE_PROMPT + focus,
-        messages=[{"role": "user", "content": json.dumps(payload, ensure_ascii=False)}],
-    )
-    result = parse_json(msg)
+    result = ask_json(STYLE_PROMPT + focus, payload)
     buzz = {x["url"]: x.get("buzz", 1) for x in news if x.get("url")}
     for st in result.get("stories", []):
         st["buzz"] = buzz.get(st.get("source_url"), 1)
     return result
 
 
-def localize(result, lang_code, tries=2):
-    for i in range(tries):
-        try:
-            return _localize(result, lang_code)
-        except Exception as e:
-            print(f"Localize {lang_code} attempt {i + 1} failed: {e}")
-    raise RuntimeError(f"Localize {lang_code} failed")
-
-
-def _localize(result, lang_code):
+def localize(result, lang_code):
     """Rewrite the finished English result in another language (same stories, same order)."""
     lang = LANGUAGES[lang_code]
-    client = anthropic.Anthropic()
     system = (
         STYLE_PROMPT
         + f"\n\nYou will receive finished stories in English. Rewrite every human-readable "
         f"text field in {lang['name']}. {lang['flavor']} Keep the SAME number of stories in "
         "the SAME order. Keep JSON keys, vibe_check and category values (keep them in English), buzz, "
-        "tickers, numbers, and source_url exactly as given. Return ONLY the JSON."
+        "tickers, numbers, and source_url exactly as given. Do not use double quote characters "
+        "inside text values (use single quotes instead) so the JSON stays valid. Return ONLY the JSON."
     )
-    msg = client.messages.create(
-        model=MODEL,
-        max_tokens=12000,
-        system=system,
-        messages=[{"role": "user", "content": json.dumps(result, ensure_ascii=False)}],
-    )
-    return parse_json(msg)
+    return ask_json(system, result)
 
 
 def save(by_lang):
